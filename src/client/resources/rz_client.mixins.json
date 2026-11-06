@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "package": "de.redstoner_zockt.rz_client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "screen.CreativeModeInventoryScreenMixin",
+    "screen.PauseScreenMixin",
+    "screen.ScreenMixin",
+    "screen.TitleScreenMixin"
+  ],
+  "mixins": [
+    "world.LevelMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

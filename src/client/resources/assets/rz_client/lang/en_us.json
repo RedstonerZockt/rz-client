@@ -1,0 +1,52 @@
+{
+  "rz_client.text.mods": "Mods",
+  "rz_client.text.games": "games",
+  "rz_client.text.settings": "settings",
+
+  "rz_client.text.previous": "previous",
+  "rz_client.text.on": "on",
+  "rz_client.text.off": "off",
+  "rz_client.text.sprint": "sprint",
+  "rz_client.text.next": "next",
+  "rz_client.text.finish": "finish",
+
+  "rz_client.text.introduction_0": "under the friends button you can add your friends\nand show when they online.",
+  "rz_client.text.introduction_1": "under mods you can enable mods when you need them.",
+
+  "rz_client.screen.introduction": "introduction",
+
+  "rz_client.screen.games": "games",
+
+  "rz_client.module_category.all": "all",
+  "rz_client.module_category.hud": "HUD",
+  "rz_client.module_category.render": "render",
+
+  "rz_client.module.fps": "FPS",
+  "rz_client.module.fps.description": "show your fps",
+
+  "rz_client.module.ping": "ping",
+  "rz_client.module.ping.description": "show your ping",
+
+  "rz_client.module.irl_time": "IRL time",
+  "rz_client.module.irl_time.description": "show time from real life",
+
+  "rz_client.module.weather_changer": "weather changer",
+  "rz_client.module.weather_changer.description": "change the weather",
+
+  "rz_client.module.toggle_sprint": "toggle sprint",
+  "rz_client.module.toggle_sprint.description": "toggle your sprinting",
+
+  "rz_client.module.alerts": "alerts",
+  "rz_client.module.alerts.description": "get notifications when certain things happen",
+
+  "rz_client.setting.color": "color",
+  "rz_client.setting.sound": "sound",
+  "rz_client.setting.dynamic_color": "dynamic color",
+  "rz_client.setting.test_alert": "test alert",
+  "rz_client.setting.seconds_before_alert_goes_away": "seconds before alert goes away",
+  "rz_client.setting.format": "format",
+  "rz_client.setting.weather": "weather",
+  "rz_client.setting.hud": "HUD",
+
+  "rz_client.game.tic_tac_toe": "tic tac toe"
+}

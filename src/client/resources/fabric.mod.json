@@ -1,0 +1,50 @@
+{
+	"schemaVersion": 1,
+	"id": "rz_client",
+	"version": "${version}",
+	"name": "RZ Client",
+	"description": "This is the official RZ Client by Redstoner_zockt",
+	"authors": [
+		"Redstoner_zockt"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"issues": "https://github.com/TerraformersMC/ModMenu/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/rz_client/icon/32x32.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"de.redstoner_zockt.rz_client.RZClient"
+		],
+		"fabric-datagen": [
+			"de.redstoner_zockt.rz_client.datagen.RZClientDataGenerator"
+		],
+		"modmenu": [
+			"de.redstoner_zockt.rz_client.compat.mod_menu.ModMenu"
+		]
+	},
+	"mixins": [
+		{
+			"config": "rz_client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"links": {
+				"youtube": "https://www.youtube.com/@Redstoner_zockt",
+				"homepage": "https://fabricmc.net/",
+				"issues": "https://github.com/TerraformersMC/ModMenu/issues",
+				"sources": "https://github.com/FabricMC/fabric-example-mod"
+			}
+		}
+	}
+}

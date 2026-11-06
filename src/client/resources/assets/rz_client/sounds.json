@@ -1,0 +1,8 @@
+{
+  "alert": {
+    "sounds": [
+      "rz_client:alert"
+    ],
+    "subtitle": "rz_client.sounds.alert"
+  }
+}
