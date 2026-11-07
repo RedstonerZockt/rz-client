@@ -2,10 +2,16 @@ plugins {
 	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
 	id 'maven-publish'
     id 'org.jetbrains.kotlin.jvm'
+	id "com.vanniktech.maven.publish" version "0.37.0"
 }
 
 version = project.mod_version
 group = project.maven_group
+
+def k = project.findProperty("signingInMemoryKey")
+println "key length: " + k?.length()
+println "starts ok: " + k?.startsWith("-----BEGIN PGP PRIVATE KEY BLOCK-----")
+println "has real newlines: " + k?.contains("\n")
 
 repositories {
 	mavenCentral()
@@ -85,11 +91,7 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 java {
-	// Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
-	// if it is present.
-	// If you remove this line, sources will not be generated.
-	withSourcesJar()
-
+	//withSourcesJar()
 }
 
 jar {
@@ -101,22 +103,49 @@ jar {
 	}
 }
 
-// configure the maven publication
+group = project.publish_group
+
 publishing {
-	publications {
-		create("mavenJava", MavenPublication) {
-			from components.java
+	publications.configureEach { MavenPublication publication ->
+		publication.pom {
+			name = "RZ Client"
+			description = "The minecraft client from redstoner zockt"
+			inceptionYear = "2020"
+			url = "https://github.com/RedstonerZockt/rz-client"
+
+			licenses {
+				license {
+					name = "MIT"
+					url = "https://mit-license.org"
+				}
+			}
+			developers {
+				developer {
+					id = "redstonerzockt"
+					name = "Redstoner_zockt"
+				}
+			}
+			scm {
+				url = "https://github.com/RedstonerZockt/rz-client"
+				connection = "scm:git:git://github.com/RedstonerZockt/rz-client.git"
+				developerConnection = "scm:git:ssh://git@github.com/RedstonerZockt/rz-client.git"
+			}
 		}
 	}
 
-	// See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
 	repositories {
-		// Add repositories to publish to here.
-		// Notice: This block does NOT have the same function as the block in the top level.
-		// The repositories here will be used for publishing your artifact, not for
-		// retrieving dependencies.
+		maven {
+			// GEÄNDERT: Von "MavenCentral" zu "SonatypeCentral" um den Task-Namenskonflikt zu lösen!
+			name = "SonatypeCentral"
+			url = uri("https://sonatype.com")
+			credentials {
+				username = mavenCentralUsername
+				password = mavenCentralPassword
+			}
+		}
 	}
 }
+
 kotlin {
     jvmToolchain(21)
 }
@@ -125,4 +154,51 @@ fabricApi {
 	configureDataGeneration {
 		client = true
 	}
+}
+
+signing {
+	useInMemoryPgpKeys(
+			project.findProperty("signingInMemoryKey"),
+			project.findProperty("signingInMemoryKeyPassword") ?: ""
+	)
+}
+
+
+mavenPublishing {
+	coordinates(project.publish_group, "rz-client", project.version)
+
+	pom {
+		name = "RZ Client"
+		description = "The minecraft client from redstoner zockt"
+		inceptionYear = "2020"
+		url = "https://github.com/RedstonerZockt/rz-client"
+
+		licenses {
+			license {
+				name = "MIT"
+				url = "https://mit-license.org"
+			}
+		}
+		developers {
+			developer {
+				id = "redstonerzockt"
+				name = "Redstoner_zockt"
+			}
+		}
+		scm {
+			url = "https://github.com/RedstonerZockt/rz-client"
+			connection = "scm:git:git://github.com/RedstonerZockt/rz-client.git"
+			developerConnection = "scm:git:ssh://git@github.com/RedstonerZockt/rz-client.git"
+		}
+	}
+}
+
+tasks.withType(AbstractPublishToMaven).configureEach {
+	def signingTasks = tasks.withType(Sign)
+	mustRunAfter(signingTasks)
+	dependsOn(signingTasks)
+}
+tasks.withType(Sign).configureEach {
+	mustRunAfter tasks.withType(net.fabricmc.loom.task.RemapJarTask)
+	outputs.upToDateWhen { false }
 }
