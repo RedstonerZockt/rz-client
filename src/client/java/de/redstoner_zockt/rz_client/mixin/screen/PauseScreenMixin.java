@@ -25,7 +25,7 @@ public abstract class PauseScreenMixin extends Screen {
     @Inject(method = "init", at = @At("TAIL"))
     private void replaceButtons(CallbackInfo ci) {
         Button button = Button.builder(de.redstoner_zockt.rz_client.util.minecraft.component.Component.of(Type.TEXT, "title"), (b) -> {
-            Client.mc.get().setScreen(new ClientScreen(this));
+            Client.get().setScreen(new ClientScreen(this));
         }).build();
         replaceButton("menu.shareToLan", button);
     }

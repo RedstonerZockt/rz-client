@@ -51,7 +51,7 @@ public class ClientScreen extends MovingScreen {
             int buttonX = middle - (buttonWidth / 2);
             int buttonY = buttonStartY + (i * buttonYOffset);
 
-            ClientButton button = new ClientButton(buttonX, buttonY, buttonWidth, buttonHeight, Component.of(Type.TEXT, name), b -> Client.mc.get().setScreen(screen));
+            ClientButton button = new ClientButton(buttonX, buttonY, buttonWidth, buttonHeight, Component.of(Type.TEXT, name), b -> Client.get().setScreen(screen));
 
             button.active = available;
 
@@ -64,7 +64,7 @@ public class ClientScreen extends MovingScreen {
         int rShiftKeyVal = GLFW.GLFW_KEY_RIGHT_SHIFT;
         if (event.key() == rShiftKeyVal) {
             ScreenConstructor modulesScreen = ModulesScreen::new;
-            Client.mc.get().setScreen(modulesScreen.construct(Client.screen.get()));
+            Client.get().setScreen(modulesScreen.construct(Client.screen.get()));
             return true;
         }
         return super.keyPressed(event);

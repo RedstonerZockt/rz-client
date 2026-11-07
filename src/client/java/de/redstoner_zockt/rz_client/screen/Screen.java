@@ -42,7 +42,7 @@ public abstract class Screen extends net.minecraft.client.gui.screens.Screen {
             int escKeyVal = GLFW.GLFW_KEY_ESCAPE;
             if (event.key() == escKeyVal) {
                 ConfigManager.save();
-                Client.mc.get().setScreen(screen);
+                Client.get().setScreen(screen);
             }
         }
         return super.keyPressed(event);

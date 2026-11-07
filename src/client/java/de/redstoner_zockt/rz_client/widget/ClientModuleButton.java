@@ -29,7 +29,7 @@ public class ClientModuleButton extends ClientButton {
     @Override
     public void onClick(MouseButtonEvent event, boolean bl) {
         if (mouseIsOver((int) event.x(), (int) event.y(), settingsButtonX, settingsButtonY, settingsButtonWidth, settingsButtonHeight)) {
-            Client.mc.get().setScreen(new ModulesSettingsScreen(module, Client.screen.get()));
+            Client.get().setScreen(new ModulesSettingsScreen(module, Client.screen.get()));
         }else {
             module.toggle();
         }

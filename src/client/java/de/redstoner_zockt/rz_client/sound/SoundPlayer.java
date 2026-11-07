@@ -9,8 +9,8 @@ public class SoundPlayer {
     private Minecraft client;
     private float volume;
 
-    private SoundPlayer() {
-        this.client = Client.mc.get();
+    public SoundPlayer() {
+        this.client = Client.get();
         this.volume = 1f;
     }
 

@@ -50,7 +50,7 @@ public class ModulesScreen extends de.redstoner_zockt.rz_client.screen.Screen {
 
             SelectableClientButton button = new SelectableClientButton(categoriesXStart + (i * categoryXDistance), categoriesY, categoryWidth,categoryHeight, Component.of(Type.MODULE_CATEGORY, c.getName()), b-> {
                 category = c;
-                Client.mc.get().setScreen(new ModulesScreen(screen));
+                Client.get().setScreen(new ModulesScreen(screen));
             }, c == category);
 
             this.addRenderableWidget(button);

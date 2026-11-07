@@ -11,7 +11,6 @@ import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 
-import java.util.function.Function;
 import java.util.function.Predicate;
 
 public class CosmeticLayer extends RenderLayer<AvatarRenderState, PlayerModel> {

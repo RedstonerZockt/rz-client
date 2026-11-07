@@ -26,7 +26,7 @@ public class RZClient implements ClientModInitializer {
 	public static final String VERSION = "1.0-beta";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-	public static final SoundPlayer SOUND_PLAYER = SoundPlayer.builder().build();
+	public static final SoundPlayer SOUND_PLAYER = new SoundPlayer();
 
 	@Override
 	public void onInitializeClient() {

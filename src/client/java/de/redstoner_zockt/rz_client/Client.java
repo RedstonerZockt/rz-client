@@ -13,14 +13,13 @@ import java.io.File;
 import java.util.function.Supplier;
 
 public class Client {
-    public static Supplier<Minecraft> mc = Minecraft::getInstance;
-    public static Supplier<LocalPlayer> player = () -> mc.get().player;
-    public static Supplier<ClientLevel> level = () -> mc.get().level;
-    public static Supplier<Font> font = () -> mc.get().font;
-    public static Supplier<File> gameDir = () -> mc.get().gameDirectory;
-    public static Supplier<Screen> screen = () -> mc.get().screen;
+    public static Supplier<LocalPlayer> player = () -> get().player;
+    public static Supplier<ClientLevel> level = () -> get().level;
+    public static Supplier<Font> font = () -> get().font;
+    public static Supplier<File> gameDir = () -> get().gameDirectory;
+    public static Supplier<Screen> screen = () -> get().screen;
 
-    public static Supplier<Integer> fps = () -> mc.get().getFps();
+    public static Supplier<Integer> fps = () -> get().getFps();
     public static Supplier<Integer> ping = () -> {
         Minecraft client = Minecraft.getInstance();
         if (client.getConnection() != null && client.player != null) {
@@ -37,4 +36,8 @@ public class Client {
 
     public static boolean isFirstLaunch = false;
     public static boolean hasSeenIntroduction = false;
+
+    public static Minecraft get() {
+        return Minecraft.getInstance();
+    }
 }

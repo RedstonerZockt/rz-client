@@ -10,7 +10,7 @@ public class ClientGameButton extends ClientButton {
     private final Game game;
 
     public ClientGameButton(int x, int y, int w, int h, Game game, Screen screen) {
-        super(x, y, w, h, Component.of(Type.GAME, game.getId()), (b) -> Client.mc.get().setScreen(game.getScreen(screen)));
+        super(x, y, w, h, Component.of(Type.GAME, game.getId()), (b) -> Client.get().setScreen(game.getScreen(screen)));
         this.game = game;
     }
 
