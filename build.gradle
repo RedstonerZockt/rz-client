@@ -95,6 +95,16 @@ jar {
 	}
 }
 
+kotlin {
+	jvmToolchain(21)
+}
+
+fabricApi {
+	configureDataGeneration {
+		client = true
+	}
+}
+
 group = project.publish_group
 
 publishing {
@@ -138,15 +148,7 @@ publishing {
 	}
 }
 
-kotlin {
-    jvmToolchain(21)
-}
 
-fabricApi {
-	configureDataGeneration {
-		client = true
-	}
-}
 
 signing {
 	useInMemoryPgpKeys(
