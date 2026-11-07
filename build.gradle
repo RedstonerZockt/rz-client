@@ -8,11 +8,6 @@ plugins {
 version = project.mod_version
 group = project.maven_group
 
-def k = project.findProperty("signingInMemoryKey")
-println "key length: " + k?.length()
-println "starts ok: " + k?.startsWith("-----BEGIN PGP PRIVATE KEY BLOCK-----")
-println "has real newlines: " + k?.contains("\n")
-
 repositories {
 	mavenCentral()
 	maven {
