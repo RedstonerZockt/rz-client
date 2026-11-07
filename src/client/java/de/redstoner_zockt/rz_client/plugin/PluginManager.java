@@ -60,14 +60,17 @@ public class PluginManager {
 
         String mainClassPath = pluginJson.mainClassPath();
 
-        try (URLClassLoader loader = new URLClassLoader(
-                new URL[]{ jar.toURI().toURL() },
-                ClassLoader.getSystemClassLoader())) {
+        try {
+            URLClassLoader loader = new URLClassLoader(
+                    new URL[]{ jar.toURI().toURL() },
+                    PluginManager.class.getClassLoader()); // <- Knot loader
 
-            Class<?> clazz = loader.loadClass(mainClassPath);
-            if (Plugin.class.isAssignableFrom(clazz)) {
-                init(clazz.asSubclass(Plugin.class), pluginJson);
+            Class<?> raw = loader.loadClass(mainClassPath);
+            if (!Plugin.class.isAssignableFrom(raw)) {
+                throw new IllegalStateException(mainClassPath + " does not implement Plugin");
             }
+            Class<? extends Plugin> clazz = raw.asSubclass(Plugin.class);
+            init(clazz, pluginJson);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
