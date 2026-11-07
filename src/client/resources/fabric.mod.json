@@ -20,9 +20,6 @@
 		],
 		"fabric-datagen": [
 			"de.redstoner_zockt.rz_client.datagen.RZClientDataGenerator"
-		],
-		"modmenu": [
-			"de.redstoner_zockt.rz_client.compat.mod_menu.ModMenu"
 		]
 	},
 	"mixins": [
@@ -36,15 +33,5 @@
 		"minecraft": "~1.21.11",
 		"java": ">=21",
 		"fabric-api": "*"
-	},
-	"custom": {
-		"modmenu": {
-			"links": {
-				"youtube": "https://www.youtube.com/@Redstoner_zockt",
-				"homepage": "https://fabricmc.net/",
-				"issues": "https://github.com/TerraformersMC/ModMenu/issues",
-				"sources": "https://github.com/FabricMC/fabric-example-mod"
-			}
-		}
 	}
 }

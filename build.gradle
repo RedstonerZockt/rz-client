@@ -60,9 +60,6 @@ dependencies {
 
 	//dependencies:
 
-	//mod menu
-	modImplementation "maven.modrinth:mOgUt4GM:cLkYaVuL"
-
 	//reflections
 	implementation "org.reflections:reflections:0.10.2"
 	include "org.reflections:reflections:0.10.2"
