@@ -41,10 +41,12 @@ public class RZClient implements ClientModInitializer {
 	}
 
 	private void pluginDevelopment() {
-		if (!Client.pluginInDevelopment) return;
-		File folder = Client.gameDir.get().toPath().getParent().resolve("build").resolve("libs").toFile();
-		if (!folder.exists()) return;
-		PluginManager.loadFromCustomFolder(folder);
+		if (Client.pluginInDevelopment) {
+			LOGGER.info("Launched with development mode.");
+			File folder = Client.gameDir.get().toPath().getParent().resolve("build").resolve("libs").toFile();
+			if (!folder.exists()) return;
+			PluginManager.loadFromCustomFolder(folder);
+		}
 	}
 
 	private void init(RegisterBus bus) {
