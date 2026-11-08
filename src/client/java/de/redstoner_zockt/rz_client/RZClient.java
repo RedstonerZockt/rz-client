@@ -17,6 +17,7 @@ import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -34,11 +35,19 @@ public class RZClient implements ClientModInitializer {
 		init(registerBus);
 		registerBus.register();
 		PluginManager.load();
+		pluginDevelopment();
 		LOGGER.info("loading config");
 		ConfigManager.load();
 	}
 
-	private static void init(RegisterBus bus) {
+	private void pluginDevelopment() {
+		if (!Client.pluginInDevelopment) return;
+		File folder = Client.gameDir.get().toPath().getParent().resolve("build").resolve("libs").toFile();
+		if (!folder.exists()) return;
+		PluginManager.loadFromCustomFolder(folder);
+	}
+
+	private void init(RegisterBus bus) {
 		prepareDirs();
 		initGLFW();
 
@@ -53,12 +62,12 @@ public class RZClient implements ClientModInitializer {
 		ClientSounds.register();
 	}
 
-	private static void initGLFW() {
+	private void initGLFW() {
 		LOGGER.info("initializing GLFW");
 		GLFW.glfwInit();
 	}
 
-	private static void prepareDirs() {
+	private void prepareDirs() {
 		LOGGER.info("preparing directories");
 		Path rzcDir = Client.gameDir.get().toPath().resolve("rzc");
 		Path pluginsDir = rzcDir.resolve("plugins");
