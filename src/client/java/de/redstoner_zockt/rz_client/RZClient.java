@@ -18,9 +18,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Scanner;
 
 public class RZClient implements ClientModInitializer {
 	public static final String MOD_ID = "rz_client";
@@ -35,18 +37,38 @@ public class RZClient implements ClientModInitializer {
 		init(registerBus);
 		registerBus.register();
 		PluginManager.load();
-		pluginDevelopment();
+		development();
 		LOGGER.info("loading config");
 		ConfigManager.load();
 	}
 
+	private void development() {
+		try {
+			Path rzcDir = Client.gameDir.get().toPath().resolve("rzc");
+			File devModeFile = new File(rzcDir.toFile(), "devmode.txt");
+
+			if (!devModeFile.exists()) {
+				FileWriter writer = new FileWriter(devModeFile);
+				writer.write("false");
+				writer.close();
+			}
+
+			Scanner scanner = new Scanner(devModeFile);
+			Client.devMode = scanner.nextBoolean();
+
+			if (Client.devMode) {
+				pluginDevelopment();
+			}
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+	}
+
 	private void pluginDevelopment() {
-		if (Client.pluginInDevelopment) {
-			LOGGER.info("Launched with development mode.");
-			File folder = Client.gameDir.get().toPath().getParent().resolve("build").resolve("libs").toFile();
-			if (!folder.exists()) return;
-			PluginManager.loadFromCustomFolder(folder);
-		}
+		LOGGER.info("Launched with development mode.");
+		File folder = Client.gameDir.get().toPath().getParent().resolve("build").resolve("libs").toFile();
+		if (!folder.exists()) return;
+		PluginManager.loadFromCustomFolder(folder);
 	}
 
 	private void init(RegisterBus bus) {

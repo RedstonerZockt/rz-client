@@ -41,7 +41,5 @@ public class Client {
         return Minecraft.getInstance();
     }
 
-    public static boolean pluginInDevelopment = false;
-
     public static boolean devMode = false;
 }
