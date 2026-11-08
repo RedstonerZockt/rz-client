@@ -93,6 +93,14 @@ jar {
 	from("LICENSE") {
 		rename { "${it}_$projectName"}
 	}
+
+	manifest {
+		attributes(
+				'Premain-Class': 'de.redstoner_zockt.rz_client.plugin.PluginDevelopmentAgent',
+				'Can-Redefine-Classes': 'true',
+				'Can-Retransform-Classes': 'true'
+		)
+	}
 }
 
 kotlin {
