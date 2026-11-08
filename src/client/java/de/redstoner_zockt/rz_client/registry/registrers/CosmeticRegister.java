@@ -17,7 +17,7 @@ public class CosmeticRegister implements Register<Cosmetic> {
 
     @Override
     public void register(RegisterBus bus) {
-        bus.addListener(new CosmeticRegistryListener(cosmetics));
+        bus.addListener(new CosmeticRegistryListener(cosmetics, bus.getId()));
     }
 
     @Override
