@@ -16,4 +16,4 @@ plugins {
 }
 
 // Should match your mod_id
-rootProject.name = 'rz-client'
+rootProject.name = 'rz_client'
