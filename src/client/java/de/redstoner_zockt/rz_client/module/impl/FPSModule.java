@@ -5,15 +5,15 @@ import de.redstoner_zockt.rz_client.place_holder.Formatter;
 import de.redstoner_zockt.rz_client.place_holder.Placeholder;
 import de.redstoner_zockt.rz_client.module.ModuleCategory;
 import de.redstoner_zockt.rz_client.module.impl.templates.HUDModule;
-import de.redstoner_zockt.rz_client.setting.impl.ModeSetting;
-import de.redstoner_zockt.rz_client.setting.impl.StringSetting;
+import de.redstoner_zockt.rz_client.config.setting.impl.ModeSetting;
+import de.redstoner_zockt.rz_client.config.setting.impl.StringSetting;
 import de.redstoner_zockt.rz_client.module.impl.templates.Color;
 import net.minecraft.client.gui.GuiGraphics;
 
 import java.util.List;
 
 @Module(
-        id = "fps",
+        id = "fps_module",
         category = ModuleCategory.HUD,
         toggled = true
 )
@@ -29,6 +29,6 @@ public class FPSModule extends HUDModule {
         String fps = formatter.format(format.getValue());
         this.width = Client.font.get().width(fps);
         this.height = Client.font.get().lineHeight;
-        guiGraphics.drawString(Client.font.get(), fps, x, y, color.getCurrentMode().getHex());
+        guiGraphics.drawString(Client.font.get(), fps, x, y, color.getValue().getHex());
     }
 }

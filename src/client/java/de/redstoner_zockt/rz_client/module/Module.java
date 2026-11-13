@@ -4,7 +4,7 @@ import de.redstoner_zockt.rz_client.event.custom.RZClientModuleEvents;
 import de.redstoner_zockt.rz_client.exception.module.NoModuleAnnotation;
 import de.redstoner_zockt.rz_client.exception.registry.NotRegisteredObject;
 import de.redstoner_zockt.rz_client.registry.RegisteredObjects;
-import de.redstoner_zockt.rz_client.setting.Setting;
+import de.redstoner_zockt.rz_client.config.setting.Setting;
 import de.redstoner_zockt.rz_client.util.Flag;
 
 import java.lang.reflect.Field;
@@ -45,28 +45,28 @@ public class Module {
     private final Object instance;
 
     public boolean isToggled() {
-        if (!RegisteredObjects.MODULES.contains(this)) {
+        if (!RegisteredObjects.MODULES.containsValue(this)) {
             throw new NotRegisteredObject("alert \"" + annotation.id() + "\" is not registered");
         }
         return toggled;
     }
 
     public boolean isNotToggled() {
-        if (!RegisteredObjects.MODULES.contains(this)) {
+        if (!RegisteredObjects.MODULES.containsValue(this)) {
             throw new NotRegisteredObject("alert \"" + annotation.id() + "\" is not registered");
         }
         return !toggled;
     }
 
     public void setToggled(boolean toggled) {
-        if (!RegisteredObjects.MODULES.contains(this)) {
+        if (!RegisteredObjects.MODULES.containsValue(this)) {
             throw new NotRegisteredObject("alert \"" + annotation.id() + "\" is not registered");
         }
         this.toggled = toggled;
     }
 
     public void toggle() {
-        if (!RegisteredObjects.MODULES.contains(this)) {
+        if (!RegisteredObjects.MODULES.containsValue(this)) {
             throw new NotRegisteredObject("alert \"" + annotation.id() + "\" is not registered");
         }
         if (RZClientModuleEvents.ALLOW_TOGGLE.invoker().call(this, true)) {
@@ -81,14 +81,14 @@ public class Module {
     }
 
     public List<Setting> getSettings() {
-        if (!RegisteredObjects.MODULES.contains(this)) {
+        if (!RegisteredObjects.MODULES.containsValue(this)) {
             throw new NotRegisteredObject("alert \"" + annotation.id() + "\" is not registered");
         }
         return settings;
     }
 
     public Setting getSetting(String settingId) {
-        if (!RegisteredObjects.MODULES.contains(this)) {
+        if (!RegisteredObjects.MODULES.containsValue(this)) {
             throw new NotRegisteredObject("alert \"" + annotation.id() + "\" is not registered");
         }
         for (Setting setting : settings) {
@@ -100,7 +100,7 @@ public class Module {
     }
 
     public String getId() {
-        if (!RegisteredObjects.MODULES.contains(this)) {
+        if (!RegisteredObjects.MODULES.containsValue(this)) {
             throw new NotRegisteredObject("alert \"" + annotation.id() + "\" is not registered");
         }
         return annotation.id();
@@ -111,28 +111,28 @@ public class Module {
     }
 
     public ModuleCategory getCategory() {
-        if (!RegisteredObjects.MODULES.contains(this)) {
+        if (!RegisteredObjects.MODULES.containsValue(this)) {
             throw new NotRegisteredObject("alert \"" + annotation.id() + "\" is not registered");
         }
         return annotation.category();
     }
 
     public Flag getFlag() {
-        if (!RegisteredObjects.MODULES.contains(this)) {
+        if (!RegisteredObjects.MODULES.containsValue(this)) {
             throw new NotRegisteredObject("alert \"" + annotation.id() + "\" is not registered");
         }
         return annotation.flag();
     }
 
     public de.redstoner_zockt.rz_client.module.impl.Module getModuleAnnotation() {
-        if (!RegisteredObjects.MODULES.contains(this)) {
+        if (!RegisteredObjects.MODULES.containsValue(this)) {
             throw new NotRegisteredObject("alert \"" + annotation.id() + "\" is not registered");
         }
         return annotation;
     }
 
     public Object getInstance() {
-        if (!RegisteredObjects.MODULES.contains(this)) {
+        if (!RegisteredObjects.MODULES.containsValue(this)) {
             throw new NotRegisteredObject("alert \"" + annotation.id() + "\" is not registered");
         }
         return instance;

@@ -23,10 +23,10 @@ public enum ModuleCategory {
 
     public List<Module> getModules() {
         if (this == ModuleCategory.ALL) {
-            return RegisteredObjects.MODULES;
+            return RegisteredObjects.MODULES.values().stream().toList();
         }
         List<Module> modules = new ArrayList<>();
-        for (Module module : RegisteredObjects.MODULES) {
+        for (Module module : RegisteredObjects.MODULES.values()) {
             if (module.getCategory() == this) {
                 modules.add(module);
             }

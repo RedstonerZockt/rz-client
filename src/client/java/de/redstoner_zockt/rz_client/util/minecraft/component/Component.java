@@ -1,7 +1,9 @@
 package de.redstoner_zockt.rz_client.util.minecraft.component;
 
+import de.redstoner_zockt.rz_client.RZClient;
+
 public class Component {
-    public static final String NAMESPACE = "rz_client";
+    public static String NAMESPACE = RZClient.MOD_ID;
 
     public static net.minecraft.network.chat.Component of(Type type, String name) {
         return net.minecraft.network.chat.Component.translatable(format(NAMESPACE, type.getId(), name));

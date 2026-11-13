@@ -1,6 +1,6 @@
 package de.redstoner_zockt.rz_client.event.custom;
 
-import de.redstoner_zockt.rz_client.alert.Alert;
+import de.redstoner_zockt.rz_client.feture.alert.Alert;
 import net.fabricmc.fabric.api.event.Event;
 import net.fabricmc.fabric.api.event.EventFactory;
 

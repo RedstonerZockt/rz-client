@@ -2,7 +2,7 @@ package de.redstoner_zockt.rz_client.mixin.screen;
 
 import de.redstoner_zockt.rz_client.util.NotRenderBranding;
 import de.redstoner_zockt.rz_client.util.minecraft.EmptyInputWithModifiers;
-import de.redstoner_zockt.rz_client.widget.ClientButton;
+import de.redstoner_zockt.rz_client.ui.widget.ClientButton;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.events.GuiEventListener;

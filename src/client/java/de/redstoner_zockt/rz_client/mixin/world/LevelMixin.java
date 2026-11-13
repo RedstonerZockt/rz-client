@@ -1,8 +1,9 @@
 package de.redstoner_zockt.rz_client.mixin.world;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import de.redstoner_zockt.rz_client.module.Module;
 import de.redstoner_zockt.rz_client.module.Modules;
-import de.redstoner_zockt.rz_client.setting.impl.ModeSetting;
+import de.redstoner_zockt.rz_client.config.setting.impl.ModeSetting;
 import de.redstoner_zockt.rz_client.module.impl.Weather;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
@@ -67,11 +68,12 @@ public class LevelMixin {
 
     @Unique
     Weather getWeather() {
-        return ((ModeSetting<Weather>) Modules.getModule("weather_changer").getSetting("weather")).getCurrentMode();
+        return ((ModeSetting<Weather>) Modules.getModule("weather_changer_module").getSetting("weather")).getValue();
     }
 
     @Unique
     boolean weatherChangerEnabled() {
-        return Modules.getModule("weather_changer").isToggled();
+        Module module = Modules.getModule("weather_changer_module");
+        return module != null && module.isToggled();
     }
 }

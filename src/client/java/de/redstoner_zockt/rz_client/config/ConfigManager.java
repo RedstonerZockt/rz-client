@@ -8,12 +8,12 @@ import de.redstoner_zockt.rz_client.exception.config.LoadingException;
 import de.redstoner_zockt.rz_client.exception.config.SavingException;
 import de.redstoner_zockt.rz_client.module.Module;
 import de.redstoner_zockt.rz_client.module.Modules;
-import de.redstoner_zockt.rz_client.setting.Setting;
+import de.redstoner_zockt.rz_client.config.setting.Setting;
 import de.redstoner_zockt.rz_client.registry.RegisteredObjects;
-import de.redstoner_zockt.rz_client.setting.impl.BooleanSetting;
-import de.redstoner_zockt.rz_client.setting.impl.IntegerSetting;
-import de.redstoner_zockt.rz_client.setting.impl.ModeSetting;
-import de.redstoner_zockt.rz_client.setting.impl.StringSetting;
+import de.redstoner_zockt.rz_client.config.setting.impl.BooleanSetting;
+import de.redstoner_zockt.rz_client.config.setting.impl.IntegerSetting;
+import de.redstoner_zockt.rz_client.config.setting.impl.ModeSetting;
+import de.redstoner_zockt.rz_client.config.setting.impl.StringSetting;
 import de.redstoner_zockt.rz_client.module.impl.templates.Positionable;
 
 import java.io.File;
@@ -31,7 +31,7 @@ public class ConfigManager {
             ConfigData configData = new ConfigData();
             configData.modules = new ArrayList<>();
 
-            for (Module module : RegisteredObjects.MODULES) {
+            for (Module module : RegisteredObjects.MODULES.values()) {
                 ModuleConfig moduleConfig = new ModuleConfig();
                 moduleConfig.id = module.getId();
                 moduleConfig.toggled = module.isToggled();
@@ -51,7 +51,7 @@ public class ConfigManager {
                     }else if (setting instanceof BooleanSetting booleanSetting) {
                         settingConfig.value = booleanSetting.getValue();
                     }else if (setting instanceof ModeSetting<?> modeSetting) {
-                        settingConfig.value = modeSetting.getCurrentModeName();
+                        settingConfig.value = modeSetting.getValueName();
                     }else if (setting instanceof StringSetting stringSetting) {
                         settingConfig.value = stringSetting.getValue();
                     }

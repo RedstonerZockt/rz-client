@@ -1,11 +1,11 @@
 package de.redstoner_zockt.rz_client;
 
-import de.redstoner_zockt.rz_client.alert.Alerts;
+import de.redstoner_zockt.rz_client.feture.alert.Alerts;
 import de.redstoner_zockt.rz_client.command.RZClientCommands;
 import de.redstoner_zockt.rz_client.config.ConfigManager;
-import de.redstoner_zockt.rz_client.cosmetic.Cosmetics;
+import de.redstoner_zockt.rz_client.feture.cosmetic.Cosmetics;
 import de.redstoner_zockt.rz_client.event.ClientEvents;
-import de.redstoner_zockt.rz_client.game.Games;
+import de.redstoner_zockt.rz_client.feture.game.Games;
 import de.redstoner_zockt.rz_client.module.Modules;
 import de.redstoner_zockt.rz_client.plugin.PluginManager;
 import de.redstoner_zockt.rz_client.registry.ModRegisterBus;
@@ -40,7 +40,7 @@ public class RZClient implements ClientModInitializer {
 		development();
 		LOGGER.info("loading config");
 		ConfigManager.load();
-	}
+    }
 
 	private void development() {
 		try {
@@ -66,9 +66,12 @@ public class RZClient implements ClientModInitializer {
 
 	private void pluginDevelopment() {
 		LOGGER.info("Launched with development mode.");
-		File folder = Client.gameDir.get().toPath().getParent().resolve("build").resolve("libs").toFile();
-		if (!folder.exists()) return;
-		PluginManager.loadFromCustomFolder(folder);
+		File libsFolder = Client.gameDir.get().toPath().getParent().resolve("build").resolve("libs").toFile();
+		File projectFolder = Client.gameDir.get().toPath().getParent().toFile();
+		ProcessBuilder processBuilder = new ProcessBuilder();
+		processBuilder.directory(projectFolder).command("./gradle build");
+		if (!libsFolder.exists()) return;
+		PluginManager.loadFromCustomFolder(libsFolder);
 	}
 
 	private void init(RegisterBus bus) {

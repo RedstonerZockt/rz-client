@@ -1,6 +1,6 @@
 package de.redstoner_zockt.rz_client.event.custom;
 
-import de.redstoner_zockt.rz_client.setting.Setting;
+import de.redstoner_zockt.rz_client.config.setting.Setting;
 import net.fabricmc.fabric.api.event.Event;
 import net.fabricmc.fabric.api.event.EventFactory;
 

@@ -6,6 +6,7 @@ import com.google.gson.JsonParser;
 import de.redstoner_zockt.rz_client.Client;
 import de.redstoner_zockt.rz_client.RZClient;
 import de.redstoner_zockt.rz_client.registry.PluginRegisterBus;
+import de.redstoner_zockt.rz_client.util.minecraft.component.Component;
 
 import java.io.File;
 import java.io.IOException;
@@ -32,15 +33,7 @@ public class PluginManager {
 
     public static void load() {
         File folder = Client.gameDir.get().toPath().resolve("rzc").resolve("plugins").toFile();
-        List<File> pluginJars = new ArrayList<>();
-        for (File file : folder.listFiles()) {
-            if (file.isFile() && file.getName().endsWith(".jar")) {
-                pluginJars.add(file);
-            }
-        }
-        for (File jar : pluginJars) {
-            loadPlugin(jar);
-        }
+        loadFromCustomFolder(folder);
     }
 
     private static void loadPlugin(File jarFile) {
@@ -93,6 +86,7 @@ public class PluginManager {
             Plugin plugin = pluginClazz.getConstructor().newInstance();
             PluginRegisterBus bus = new PluginRegisterBus(plugin.getId());
             RZClient.LOGGER.info("initializing plugin : " + pluginJson.info());
+            Component.NAMESPACE = pluginJson.id();
             plugin.onInitialize(bus);
             bus.register();
         } catch (Exception e) {

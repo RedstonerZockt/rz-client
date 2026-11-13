@@ -1,7 +1,7 @@
 package de.redstoner_zockt.rz_client.mixin.screen;
 
 import de.redstoner_zockt.rz_client.Client;
-import de.redstoner_zockt.rz_client.screen.ClientScreen;
+import de.redstoner_zockt.rz_client.ui.screen.ClientScreen;
 import de.redstoner_zockt.rz_client.util.minecraft.component.Type;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;

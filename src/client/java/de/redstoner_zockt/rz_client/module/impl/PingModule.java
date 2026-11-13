@@ -5,14 +5,14 @@ import de.redstoner_zockt.rz_client.place_holder.Formatter;
 import de.redstoner_zockt.rz_client.place_holder.Placeholder;
 import de.redstoner_zockt.rz_client.module.ModuleCategory;
 import de.redstoner_zockt.rz_client.module.impl.templates.HUDModule;
-import de.redstoner_zockt.rz_client.setting.impl.BooleanSetting;
-import de.redstoner_zockt.rz_client.setting.impl.ModeSetting;
-import de.redstoner_zockt.rz_client.setting.impl.StringSetting;
+import de.redstoner_zockt.rz_client.config.setting.impl.BooleanSetting;
+import de.redstoner_zockt.rz_client.config.setting.impl.ModeSetting;
+import de.redstoner_zockt.rz_client.config.setting.impl.StringSetting;
 import de.redstoner_zockt.rz_client.module.impl.templates.Color;
 import net.minecraft.client.gui.GuiGraphics;
 
 @Module(
-        id = "ping",
+        id = "ping_module",
         category = ModuleCategory.HUD
 )
 public class PingModule extends HUDModule {
@@ -40,7 +40,7 @@ public class PingModule extends HUDModule {
 
             guiGraphics.drawString(Client.font.get(), ping, x, y, color);
         }else {
-            guiGraphics.drawString(Client.font.get(), ping, x, y, color.getCurrentMode().getHex());
+            guiGraphics.drawString(Client.font.get(), ping, x, y, color.getValue().getHex());
         }
 
     }

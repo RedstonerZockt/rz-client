@@ -7,8 +7,8 @@ import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import java.util.function.Function;
 
 public class RZClientCommand extends ClientCommand {
-    public RZClientCommand(String name, Function<CommandContext<FabricClientCommandSource>, Integer> execute) {
-        super(name, execute);
+    public RZClientCommand(Function<CommandContext<FabricClientCommandSource>, Integer> execute, String name) {
+        super(execute, name);
     }
 
     @Override

@@ -2,18 +2,22 @@ package de.redstoner_zockt.rz_client.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
+import de.redstoner_zockt.rz_client.registry.RegisteredObjects;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
+import net.minecraft.resources.Identifier;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.function.Function;
 
 public abstract class ClientCommand {
-    String name;
     Function<CommandContext<FabricClientCommandSource>, Integer> execute;
+    String name;
 
-    ClientCommand(String name, Function<CommandContext<FabricClientCommandSource>, Integer> execute) {
-        this.name = name;
+    ClientCommand(Function<CommandContext<FabricClientCommandSource>, Integer> execute, String name) {
         this.execute = execute;
+        this.name = name;
     }
 
     protected void registerHelper(CommandDispatcher<FabricClientCommandSource> dispatcher, String namespace) {

@@ -15,4 +15,5 @@ public @interface Module {
     ModuleCategory category();
     Flag flag() default Flag.NONE;
     boolean toggled() default false;
+    boolean load() default true;
 }

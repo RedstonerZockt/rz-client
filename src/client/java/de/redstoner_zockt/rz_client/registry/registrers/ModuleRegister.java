@@ -7,24 +7,23 @@ import org.reflections.Reflections;
 import org.reflections.scanners.Scanners;
 
 public class ModuleRegister implements SimpleRegister {
-    private Reflections reflections;
+    private final Reflections reflections;
+    private final String modId;
 
-    public ModuleRegister(String modulesPackage) {
-        create(modulesPackage);
+    public ModuleRegister(String modulesPackage, String modId) {
+        this.reflections = new Reflections(modulesPackage, Scanners.TypesAnnotated);
+        this.modId = modId;
     }
 
-    public ModuleRegister(Class<?> modulesClass, String childPackage) {
+    public ModuleRegister(Class<?> modulesClass, String childPackage, String modId) {
+        this.modId = modId;
         String packageName = modulesClass.getPackage().getName();
         RZClient.LOGGER.info("Loading Module Register for " + packageName + "." + childPackage);
-        create(packageName + "." + childPackage);
-    }
-
-    private void create(String modulesPackage) {
-        this.reflections = new Reflections(modulesPackage, Scanners.TypesAnnotated);
+        this.reflections = new Reflections(packageName + "." + childPackage, Scanners.TypesAnnotated);
     }
 
     @Override
     public void register(RegisterBus bus) {
-        bus.addListener(new ModuleRegistryListener(reflections));
+        bus.addListener(new ModuleRegistryListener(reflections, modId));
     }
 }

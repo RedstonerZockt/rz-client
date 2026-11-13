@@ -4,14 +4,13 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.Window;
 import de.redstoner_zockt.rz_client.Client;
 import de.redstoner_zockt.rz_client.RZClient;
-import de.redstoner_zockt.rz_client.alert.AlertManager;
-import de.redstoner_zockt.rz_client.alert.DisplayedAlert;
-import de.redstoner_zockt.rz_client.cosmetic.Cosmetic;
-import de.redstoner_zockt.rz_client.cosmetic.Cosmetics;
-import de.redstoner_zockt.rz_client.cosmetic.render.CosmeticLayer;
+import de.redstoner_zockt.rz_client.feture.alert.AlertManager;
+import de.redstoner_zockt.rz_client.feture.alert.DisplayedAlert;
+import de.redstoner_zockt.rz_client.feture.cosmetic.Cosmetic;
+import de.redstoner_zockt.rz_client.feture.cosmetic.render.CosmeticLayer;
 import de.redstoner_zockt.rz_client.module.Module;
 import de.redstoner_zockt.rz_client.registry.RegisteredObjects;
-import de.redstoner_zockt.rz_client.screen.ClientScreen;
+import de.redstoner_zockt.rz_client.ui.screen.ClientScreen;
 import de.redstoner_zockt.rz_client.util.RenderModulesInScreen;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
@@ -19,10 +18,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRe
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.model.player.PlayerModel;
-import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
-import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
@@ -33,14 +29,14 @@ public class ClientEvents {
 
         LivingEntityFeatureRendererRegistrationCallback.EVENT.register((type, renderer, helper, ctx) -> {
             if (renderer instanceof AvatarRenderer<?> pr) {
-                for (Cosmetic cosmetic : RegisteredObjects.COSMETICS) {
+                for (Cosmetic cosmetic : RegisteredObjects.COSMETICS.values()) {
                     helper.register(new CosmeticLayer(pr, cosmetic, s -> true));
                 }
             }
         });
 
         HudRenderCallback.EVENT.register((guiGraphics, tickCounter) -> {
-            for (Module module : RegisteredObjects.MODULES) {
+            for (Module module : RegisteredObjects.MODULES.values()) {
                 if (module.isToggled() && module.getInstance() instanceof Renderable renderable) {
                     Screen screen = Client.screen.get();
                     if (screen != null) {
@@ -71,7 +67,7 @@ public class ClientEvents {
 
             if (Client.screen.get().getClass().isAnnotationPresent(RenderModulesInScreen.class)) {
                 ScreenEvents.afterRender(s).register(((screen, guiGraphics, mouseX, mouseY, tickDelta) -> {
-                    for (Module module : RegisteredObjects.MODULES) {
+                    for (Module module : RegisteredObjects.MODULES.values()) {
                         if (module.isToggled() && module.getInstance() instanceof Renderable renderable){
                             renderable.render(guiGraphics, mouseX, mouseY, tickDelta);
                         }
