@@ -11,7 +11,6 @@ import java.lang.annotation.Target;
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
 public @interface Module {
-    String id();
     ModuleCategory category();
     Flag flag() default Flag.NONE;
     boolean toggled() default false;

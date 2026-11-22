@@ -1,8 +1,9 @@
 package de.redstoner_zockt.rz_client.ui.screen;
 
 import de.redstoner_zockt.rz_client.Client;
+import de.redstoner_zockt.rz_client.RZClient;
 import de.redstoner_zockt.rz_client.util.RenderModulesInScreen;
-import de.redstoner_zockt.rz_client.util.minecraft.component.Component;
+import de.redstoner_zockt.rz_client.util.minecraft.component.ComponentUtil;
 import de.redstoner_zockt.rz_client.util.minecraft.component.Type;
 import de.redstoner_zockt.rz_client.ui.widget.ClientButton;
 import net.minecraft.client.gui.screens.Screen;
@@ -13,7 +14,7 @@ import java.util.List;
 @RenderModulesInScreen
 public class ClientScreen extends MovingScreen {
     public ClientScreen(Screen screen) {
-        super(Component.of(Type.SCREEN, "client"), screen);
+        super(ComponentUtil.of(RZClient.MOD_ID, Type.SCREEN, "client"), screen);
     }
 
     @Override
@@ -51,7 +52,7 @@ public class ClientScreen extends MovingScreen {
             int buttonX = middle - (buttonWidth / 2);
             int buttonY = buttonStartY + (i * buttonYOffset);
 
-            ClientButton button = new ClientButton(buttonX, buttonY, buttonWidth, buttonHeight, Component.of(Type.TEXT, name), b -> Client.get().setScreen(screen));
+            ClientButton button = new ClientButton(buttonX, buttonY, buttonWidth, buttonHeight, ComponentUtil.of(RZClient.MOD_ID, Type.TEXT, name), b -> Client.get().setScreen(screen));
 
             button.active = available;
 

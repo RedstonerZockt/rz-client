@@ -1,7 +1,9 @@
 package de.redstoner_zockt.rz_client.mixin.screen;
 
 import de.redstoner_zockt.rz_client.Client;
+import de.redstoner_zockt.rz_client.RZClient;
 import de.redstoner_zockt.rz_client.ui.screen.ClientScreen;
+import de.redstoner_zockt.rz_client.util.minecraft.component.ComponentUtil;
 import de.redstoner_zockt.rz_client.util.minecraft.component.Type;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
@@ -24,7 +26,7 @@ public abstract class PauseScreenMixin extends Screen {
 
     @Inject(method = "init", at = @At("TAIL"))
     private void replaceButtons(CallbackInfo ci) {
-        Button button = Button.builder(de.redstoner_zockt.rz_client.util.minecraft.component.Component.of(Type.TEXT, "title"), (b) -> {
+        Button button = Button.builder(ComponentUtil.of(RZClient.MOD_ID, Type.TEXT, "title"), (b) -> {
             Client.get().setScreen(new ClientScreen(this));
         }).build();
         replaceButton("menu.shareToLan", button);

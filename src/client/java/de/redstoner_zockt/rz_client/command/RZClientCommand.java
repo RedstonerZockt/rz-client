@@ -1,5 +1,6 @@
 package de.redstoner_zockt.rz_client.command;
 
+import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
@@ -7,7 +8,7 @@ import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import java.util.function.Function;
 
 public class RZClientCommand extends ClientCommand {
-    public RZClientCommand(Function<CommandContext<FabricClientCommandSource>, Integer> execute, String name) {
+    public RZClientCommand(Command<FabricClientCommandSource> execute, String name) {
         super(execute, name);
     }
 

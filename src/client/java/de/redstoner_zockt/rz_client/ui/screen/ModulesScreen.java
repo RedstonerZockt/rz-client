@@ -1,12 +1,13 @@
 package de.redstoner_zockt.rz_client.ui.screen;
 
 import de.redstoner_zockt.rz_client.Client;
+import de.redstoner_zockt.rz_client.RZClient;
 import de.redstoner_zockt.rz_client.module.Module;
 import de.redstoner_zockt.rz_client.module.ModuleCategory;
-import de.redstoner_zockt.rz_client.registry.RegisteredObjects;
+import de.redstoner_zockt.rz_client.module.Modules;
 import de.redstoner_zockt.rz_client.util.IgnoreMoveButton;
 import de.redstoner_zockt.rz_client.util.RenderModulesInScreen;
-import de.redstoner_zockt.rz_client.util.minecraft.component.Component;
+import de.redstoner_zockt.rz_client.util.minecraft.component.ComponentUtil;
 import de.redstoner_zockt.rz_client.util.minecraft.component.SupType;
 import de.redstoner_zockt.rz_client.util.minecraft.component.Type;
 import de.redstoner_zockt.rz_client.ui.widget.ClientButton;
@@ -30,7 +31,7 @@ public class ModulesScreen extends de.redstoner_zockt.rz_client.ui.screen.Screen
     private static ModuleCategory category = ModuleCategory.ALL;
 
     public ModulesScreen(Screen screen) {
-        super(Component.of(Type.SCREEN, "modules"), screen);
+        super(ComponentUtil.of(RZClient.MOD_ID, Type.SCREEN, "modules"), screen);
     }
 
     @Override
@@ -48,7 +49,7 @@ public class ModulesScreen extends de.redstoner_zockt.rz_client.ui.screen.Screen
         for(ModuleCategory c : ModuleCategory.values()) {
             int i = Arrays.stream(ModuleCategory.values()).toList().indexOf(c);
 
-            SelectableClientButton button = new SelectableClientButton(categoriesXStart + (i * categoryXDistance), categoriesY, categoryWidth,categoryHeight, Component.of(Type.MODULE_CATEGORY, c.getName()), b-> {
+            SelectableClientButton button = new SelectableClientButton(categoriesXStart + (i * categoryXDistance), categoriesY, categoryWidth,categoryHeight, ComponentUtil.of(RZClient.MOD_ID, Type.MODULE_CATEGORY, c.getName()), b-> {
                 category = c;
                 Client.get().setScreen(new ModulesScreen(screen));
             }, c == category);
@@ -69,7 +70,7 @@ public class ModulesScreen extends de.redstoner_zockt.rz_client.ui.screen.Screen
                 boxY,
                 boxWidth,
                 boxHeight,
-                Component.literal("Search...")
+                ComponentUtil.literal("Search...")
         );
 
         searchBox.setMaxLength(32);
@@ -79,15 +80,14 @@ public class ModulesScreen extends de.redstoner_zockt.rz_client.ui.screen.Screen
         this.setInitialFocus(searchBox);
 
         for (int i = 0; i < category.getModules().size(); i++) {
-            Module module = category.getModules().get(i);
+            Module<?> module = category.getModules().get(i);
 
-            buttons[i] = new ClientModuleButton(boxX, buttonY + (25 * i), boxWidth + boxHeight, boxHeight, Component.of(Type.MODULE, module.getId()), module);
+            buttons[i] = new ClientModuleButton(boxX, buttonY + (25 * i), boxWidth + boxHeight, boxHeight, module);
 
             ClientButton b = buttons[i];
 
-            net.minecraft.network.chat.Component tooltip = Component.of(Type.MODULE, module.getId(), SupType.DESCRIPTION);
-            if (!tooltip.getString().isEmpty()) {
-                b.setTooltip(Tooltip.create(tooltip));
+            if (!module.getDescription().getString().isEmpty()) {
+                b.setTooltip(Tooltip.create(module.getDescription()));
             }
 
             this.addRenderableWidget(buttons[i]);
@@ -98,8 +98,8 @@ public class ModulesScreen extends de.redstoner_zockt.rz_client.ui.screen.Screen
         int invisibleButtons = 0;
         currentText = currentText.toLowerCase();
         for (int i = 0; i < category.getModules().size(); i++) {
-            String moduleId = RegisteredObjects.MODULES.get(i).getId();
-            boolean visible = (moduleId.toLowerCase().contains(currentText) || Component.of(Type.MODULE, moduleId).getString().toLowerCase().contains(currentText));
+            String moduleId = Modules.MODULES.get(i).getId().getPath();
+            boolean visible = (moduleId.toLowerCase().contains(currentText) || ComponentUtil.of(RZClient.MOD_ID, Type.MODULE, moduleId).getString().toLowerCase().contains(currentText));
             buttons[i].visible = visible;
             if (!visible) {
                 invisibleButtons++;

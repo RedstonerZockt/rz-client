@@ -1,20 +1,19 @@
 package de.redstoner_zockt.rz_client.feture.alert;
 
-import de.redstoner_zockt.rz_client.RZClient;
-import de.redstoner_zockt.rz_client.registry.registrers.AlertRegister;
-import de.redstoner_zockt.rz_client.registry.RegisterBus;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Alerts {
-    public static final AlertRegister ALERTS = new AlertRegister(RZClient.MOD_ID);
+    public static final List<Alert> ALERTS = new ArrayList<>();
 
-    public static final Alert SAVED_CONFIG_ALERT = ALERTS.register("saved_config_alet", () -> new Alert("config", "saved config"));
+    public static final Alert SAVED_CONFIG_ALERT = register(new Alert("config", "saved config"));
 
-    public static final Alert LOADED_CONFIG_ALERT = ALERTS.register("loaded_config_alert", () -> new Alert("config", "loaded config"));
+    public static final Alert LOADED_CONFIG_ALERT = register(new Alert("config", "loaded config"));
 
-    public static final Alert TEST_ALERT = ALERTS.register("test_alert", () -> new Alert("alert", "test alert"));
+    public static final Alert TEST_ALERT = register(new Alert("alert", "test alert"));
 
-    public static void register(RegisterBus bus) {
-        RZClient.LOGGER.info("Registering Alerts");
-        ALERTS.register(bus);
+    public static <T extends Alert> T register(T alert) {
+        ALERTS.add(alert);
+        return alert;
     }
 }

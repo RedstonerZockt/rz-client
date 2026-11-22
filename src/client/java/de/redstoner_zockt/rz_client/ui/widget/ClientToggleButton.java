@@ -1,5 +1,7 @@
 package de.redstoner_zockt.rz_client.ui.widget;
 
+import de.redstoner_zockt.rz_client.RZClient;
+import de.redstoner_zockt.rz_client.util.minecraft.component.ComponentUtil;
 import de.redstoner_zockt.rz_client.util.minecraft.component.Type;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -18,12 +20,12 @@ public class ClientToggleButton extends ClientButton{
     public ClientToggleButton(int x, int y, int w, int h, boolean toggled) {
         super(x, y, w, h);
         this.toggled = toggled;
-        message = de.redstoner_zockt.rz_client.util.minecraft.component.Component.of(Type.TEXT,toggled ? "on" : "off");
+        message = ComponentUtil.of(RZClient.MOD_ID, Type.TEXT, toggled ? "on" : "off");
     }
 
     public void toggle() {
         this.toggled = !this.toggled;
-        message = de.redstoner_zockt.rz_client.util.minecraft.component.Component.of(Type.TEXT,toggled ? "on" : "off");
+        message = ComponentUtil.of(RZClient.MOD_ID, Type.TEXT, toggled ? "on" : "off");
     }
 
     public void setOnToggle(Consumer<Boolean> onToggle) {

@@ -1,7 +1,8 @@
 package de.redstoner_zockt.rz_client.ui.screen;
 
 import de.redstoner_zockt.rz_client.Client;
-import de.redstoner_zockt.rz_client.util.minecraft.component.Component;
+import de.redstoner_zockt.rz_client.RZClient;
+import de.redstoner_zockt.rz_client.util.minecraft.component.ComponentUtil;
 import de.redstoner_zockt.rz_client.util.minecraft.component.Type;
 import de.redstoner_zockt.rz_client.ui.widget.ClientButton;
 import net.minecraft.client.gui.components.MultiLineTextWidget;
@@ -10,7 +11,7 @@ import org.lwjgl.glfw.GLFW;
 
 public class IntroductionScreen extends Screen{
     public IntroductionScreen() {
-        super(Component.of(Type.SCREEN, "introduction"), new ClientScreen(null));
+        super(ComponentUtil.of(RZClient.MOD_ID, Type.SCREEN, "introduction"), new ClientScreen(null));
     }
 
     private ClientButton nextButton;
@@ -32,10 +33,10 @@ public class IntroductionScreen extends Screen{
         int button1X = middle - (buttonWidth + buttonDistanceFromMiddle);
         int button2X = middle + buttonDistanceFromMiddle;
 
-        previousButton = new ClientButton(button1X, buttonY, buttonWidth, buttonHeight, Component.of(Type.TEXT, "previous"), this::previous);
-        nextButton = new ClientButton(button2X, buttonY, buttonWidth, buttonHeight, Component.of(Type.TEXT, "next"), this::next);
+        previousButton = new ClientButton(button1X, buttonY, buttonWidth, buttonHeight, ComponentUtil.of(RZClient.MOD_ID, Type.TEXT, "previous"), this::previous);
+        nextButton = new ClientButton(button2X, buttonY, buttonWidth, buttonHeight, ComponentUtil.of(RZClient.MOD_ID, Type.TEXT, "next"), this::next);
 
-        text = new MultiLineTextWidget(middle - (middle / 2), 50, Component.of(Type.TEXT, "introduction_" + textIndex), Client.font.get());
+        text = new MultiLineTextWidget(middle - (middle / 2), 50, ComponentUtil.of(RZClient.MOD_ID, Type.TEXT, "introduction_" + textIndex), Client.font.get());
 
         this.addRenderableWidget(previousButton);
         this.addRenderableWidget(nextButton);
@@ -44,7 +45,7 @@ public class IntroductionScreen extends Screen{
     }
 
     private void updateWidgets() {
-        text.setMessage(Component.of(Type.TEXT, "introduction_" + textIndex));
+        text.setMessage(ComponentUtil.of(RZClient.MOD_ID, Type.TEXT, "introduction_" + textIndex));
         previousButton.active = textIndex != 0;
     }
 
@@ -52,7 +53,7 @@ public class IntroductionScreen extends Screen{
         if (textIndex != (numOfTexts - 1)) {
             textIndex++;
             if (textIndex == (numOfTexts - 1)) {
-                nextButton.setMessage(Component.of(Type.TEXT, "finish"));
+                nextButton.setMessage(ComponentUtil.of(RZClient.MOD_ID, Type.TEXT, "finish"));
             }
         }else {
             int escKeyVal = GLFW.GLFW_KEY_ESCAPE;

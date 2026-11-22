@@ -1,22 +1,24 @@
 package de.redstoner_zockt.rz_client.feture.cosmetic;
 
 import de.redstoner_zockt.rz_client.RZClient;
-import de.redstoner_zockt.rz_client.registry.RegisterBus;
-import de.redstoner_zockt.rz_client.registry.registrers.CosmeticRegister;
 import net.minecraft.resources.Identifier;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Cosmetics {
-    public static final CosmeticRegister COSMETICS = new CosmeticRegister(RZClient.MOD_ID);
+    public static final List<Cosmetic> COSMETICS = new ArrayList<>();
 
     //public static final Cosmetic HAT = COSMETICS.register(() -> new Cosmetic("hat"));
-    public static final Cosmetic CROWN = registerCosmetic("crown");
+    public static final Cosmetic CROWN = register("crown");
 
-    public static void register(RegisterBus bus) {
-        COSMETICS.register(bus);
+    public static Cosmetic register(String id) {
+        return register(Identifier.fromNamespaceAndPath(RZClient.MOD_ID, id));
     }
 
-    public static Cosmetic registerCosmetic(String id) {
-        Identifier identifier = Identifier.fromNamespaceAndPath(RZClient.MOD_ID, id);
-        return COSMETICS.register(id, () -> new Cosmetic(identifier));
+    public static Cosmetic register(Identifier id) {
+        Cosmetic cosmetic = new Cosmetic(id);
+        COSMETICS.add(cosmetic);
+        return cosmetic;
     }
 }

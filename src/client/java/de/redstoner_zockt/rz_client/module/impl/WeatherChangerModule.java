@@ -4,7 +4,6 @@ import de.redstoner_zockt.rz_client.module.ModuleCategory;
 import de.redstoner_zockt.rz_client.config.setting.impl.ModeSetting;
 
 @Module(
-        id = "weather_changer_module",
         category = ModuleCategory.RENDER,
         load = false
 )

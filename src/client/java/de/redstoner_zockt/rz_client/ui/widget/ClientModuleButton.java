@@ -17,8 +17,8 @@ public class ClientModuleButton extends ClientButton {
     private final int settingsButtonWidth = getHeight();
     private final int settingsButtonHeight = getHeight();
 
-    public ClientModuleButton(int x, int y, int w, int h, Component component, Module module) {
-        super(x, y, w, h, component);
+    public ClientModuleButton(int x, int y, int w, int h, Module module) {
+        super(x, y, w, h, module.getName());
         this.module = module;
     }
 

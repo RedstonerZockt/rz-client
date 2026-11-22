@@ -5,7 +5,7 @@ import de.redstoner_zockt.rz_client.event.custom.RZClientAlertEvents;
 import de.redstoner_zockt.rz_client.module.Modules;
 import de.redstoner_zockt.rz_client.config.setting.impl.IntegerSetting;
 import de.redstoner_zockt.rz_client.config.setting.impl.ModeSetting;
-import de.redstoner_zockt.rz_client.module.impl.templates.Color;
+import de.redstoner_zockt.rz_client.module.impl.Color;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Renderable;
@@ -16,15 +16,13 @@ public class DisplayedAlert implements Renderable {
     private static final int outlineWith = 1;
     private static final int margin = 10;
     private int tick;
-    private int color;
     
     private int y, x, width, height;
     
     public DisplayedAlert(Alert alert, int idx) {
-        ticksUntilGoAway = 20 * ((IntegerSetting) Modules.getModule("alerts").getSetting("seconds_before_alert_goes_away")).getValue();
+        ticksUntilGoAway = 20 * Modules.ALERTS.get().secondsBeforeAlertGoesAway.getValue();
         this.tick = 0;
         this.alert = alert;
-        this.color = ((ModeSetting<Color>) Modules.getModule("alerts").getSetting("color")).getValue().getHex();
 
         this.width = 150;
         this.height = 30;
@@ -48,11 +46,20 @@ public class DisplayedAlert implements Renderable {
             RZClientAlertEvents.AFTER_ALERT.invoker().call(alert);
             return;
         }
+        renderBg(guiGraphics);
         renderOutline(guiGraphics);
         renderText(guiGraphics);
     }
 
-    void renderOutline(GuiGraphics guiGraphics) {
+    private void renderBg(GuiGraphics guiGraphics) {
+        int x2 = x + width;
+        int y2 = y + height;
+        guiGraphics.fill(x, y, x2, y2, Color.BLACK.getHex());
+    }
+
+    private void renderOutline(GuiGraphics guiGraphics) {
+        int color = Color.RED.getHex();
+
         guiGraphics.fill(x, y, x + width, y + outlineWith, color);
 
         guiGraphics.fill(x, y, x + outlineWith, y + height, color);
@@ -62,14 +69,15 @@ public class DisplayedAlert implements Renderable {
         guiGraphics.fill(x + width - outlineWith, y, x + width, y + height, color);
     }
 
-    void renderText(GuiGraphics guiGraphics) {
+    private void renderText(GuiGraphics guiGraphics) {
         Font font = Client.font.get();
         int x = this.x + (margin / 2);
+        int color = Color.WHITE.getHex();
 
         //title
         guiGraphics.drawString(font, alert.getName(), x, y + (margin / 2), color);
 
-        //desc
+        //description
         guiGraphics.drawString(font, alert.getMessage(), x, y + (margin + (margin / 2)), color);
     }
 

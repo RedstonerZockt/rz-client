@@ -1,4 +1,4 @@
-package de.redstoner_zockt.rz_client.exception.config;
+package de.redstoner_zockt.rz_client.config;
 
 public class LoadingException extends RuntimeException {
     public LoadingException(String message) {

@@ -2,10 +2,7 @@ package de.redstoner_zockt.rz_client.feture.alert;
 
 import de.redstoner_zockt.rz_client.RZClient;
 import de.redstoner_zockt.rz_client.event.custom.RZClientAlertEvents;
-import de.redstoner_zockt.rz_client.exception.registry.NotRegisteredObject;
 import de.redstoner_zockt.rz_client.module.Modules;
-import de.redstoner_zockt.rz_client.registry.RegisteredObjects;
-import de.redstoner_zockt.rz_client.config.setting.impl.BooleanSetting;
 import de.redstoner_zockt.rz_client.sound.ClientSounds;
 
 import java.util.Random;
@@ -22,27 +19,14 @@ public class Alert {
     }
 
     public String getName() {
-        if (!RegisteredObjects.ALERTS.containsValue(this)) {
-            throw new NotRegisteredObject("alert \"" + name + "\" is not registered");
-        }
         return name;
     }
 
     public String getMessage() {
-        if (!RegisteredObjects.ALERTS.containsValue(this)) {
-            throw new NotRegisteredObject("alert \"" + name + "\" is not registered");
-        }
         return message;
     }
 
     public long getUID() {
-        if (!RegisteredObjects.ALERTS.containsValue(this)) {
-            throw new NotRegisteredObject("alert \"" + name + "\" is not registered");
-        }
-        return uid;
-    }
-
-    public long getUIDUnsafe() {
         return uid;
     }
 
@@ -51,14 +35,11 @@ public class Alert {
     }
 
     protected final void helpTrigger(String customMessage) {
-        if (!RegisteredObjects.ALERTS.containsValue(this)) {
-            throw new NotRegisteredObject("alert \"" + name + "\" is not registered");
-        }
         String oldMessage = message;
         message = customMessage;
-        if (Modules.getModule("alerts").isToggled()) {
+        if (Modules.ALERTS.isToggled()) {
             AlertManager.displayAlert(this);
-            boolean playSound = ((BooleanSetting) Modules.getModule("alerts").getSetting("sound")).getValue();
+            boolean playSound = Modules.ALERTS.get().sound.getValue();
             RZClient.SOUND_PLAYER.play(ClientSounds.ALERT, playSound ? 1f : 0f);
         }
         RZClientAlertEvents.ON_ALERT.invoker().call(this);
@@ -77,8 +58,8 @@ public class Alert {
             return true;
         }
         if (obj instanceof Alert alert) {
-            Long uidAlert = alert.getUIDUnsafe();
-            Long uidThis = getUIDUnsafe();
+            Long uidAlert = alert.getUID();
+            Long uidThis = getUID();
             return uidAlert.equals(uidThis);
         }
         return false;

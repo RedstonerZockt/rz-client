@@ -5,8 +5,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import de.redstoner_zockt.rz_client.Client;
 import de.redstoner_zockt.rz_client.RZClient;
-import de.redstoner_zockt.rz_client.registry.PluginRegisterBus;
-import de.redstoner_zockt.rz_client.util.minecraft.component.Component;
+import de.redstoner_zockt.rz_client.util.minecraft.component.ComponentUtil;
 
 import java.io.File;
 import java.io.IOException;
@@ -63,7 +62,7 @@ public class PluginManager {
             return;
         }
 
-        String mainClassPath = pluginJson.mainClassPath();
+        String mainClassPath = pluginJson.entry();
 
         try {
             URLClassLoader loader = new URLClassLoader(
@@ -84,11 +83,8 @@ public class PluginManager {
     private static void init(Class<? extends Plugin> pluginClazz, PluginJson pluginJson) {
         try {
             Plugin plugin = pluginClazz.getConstructor().newInstance();
-            PluginRegisterBus bus = new PluginRegisterBus(plugin.getId());
             RZClient.LOGGER.info("initializing plugin : " + pluginJson.info());
-            Component.NAMESPACE = pluginJson.id();
-            plugin.onInitialize(bus);
-            bus.register();
+            plugin.onInitialize();
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

@@ -1,16 +1,12 @@
 package de.redstoner_zockt.rz_client.util.minecraft.component;
 
-import de.redstoner_zockt.rz_client.RZClient;
-
-public class Component {
-    public static String NAMESPACE = RZClient.MOD_ID;
-
-    public static net.minecraft.network.chat.Component of(Type type, String name) {
-        return net.minecraft.network.chat.Component.translatable(format(NAMESPACE, type.getId(), name));
+public class ComponentUtil {
+    public static net.minecraft.network.chat.Component of(String namespace, Type type, String name) {
+        return net.minecraft.network.chat.Component.translatable(format(namespace, type.getId(), name));
     }
 
-    public static net.minecraft.network.chat.Component of(Type type, String name, SupType supType) {
-        return net.minecraft.network.chat.Component.translatable(format(NAMESPACE, type.getId(), name, supType.getId()));
+    public static net.minecraft.network.chat.Component of(String namespace, Type type, String name, SupType supType) {
+        return net.minecraft.network.chat.Component.translatable(format(namespace, type.getId(), name, supType.getId()));
     }
 
     public static net.minecraft.network.chat.Component literal(String text) {

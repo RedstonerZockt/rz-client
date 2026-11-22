@@ -4,14 +4,19 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.Window;
 import de.redstoner_zockt.rz_client.Client;
 import de.redstoner_zockt.rz_client.RZClient;
+import de.redstoner_zockt.rz_client.command.ClientCommand;
+import de.redstoner_zockt.rz_client.command.ClientCommands;
 import de.redstoner_zockt.rz_client.feture.alert.AlertManager;
 import de.redstoner_zockt.rz_client.feture.alert.DisplayedAlert;
 import de.redstoner_zockt.rz_client.feture.cosmetic.Cosmetic;
+import de.redstoner_zockt.rz_client.feture.cosmetic.Cosmetics;
 import de.redstoner_zockt.rz_client.feture.cosmetic.render.CosmeticLayer;
 import de.redstoner_zockt.rz_client.module.Module;
-import de.redstoner_zockt.rz_client.registry.RegisteredObjects;
+import de.redstoner_zockt.rz_client.module.Modules;
 import de.redstoner_zockt.rz_client.ui.screen.ClientScreen;
 import de.redstoner_zockt.rz_client.util.RenderModulesInScreen;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
@@ -29,15 +34,15 @@ public class ClientEvents {
 
         LivingEntityFeatureRendererRegistrationCallback.EVENT.register((type, renderer, helper, ctx) -> {
             if (renderer instanceof AvatarRenderer<?> pr) {
-                for (Cosmetic cosmetic : RegisteredObjects.COSMETICS.values()) {
+                for (Cosmetic cosmetic : Cosmetics.COSMETICS) {
                     helper.register(new CosmeticLayer(pr, cosmetic, s -> true));
                 }
             }
         });
 
         HudRenderCallback.EVENT.register((guiGraphics, tickCounter) -> {
-            for (Module module : RegisteredObjects.MODULES.values()) {
-                if (module.isToggled() && module.getInstance() instanceof Renderable renderable) {
+            for (Module module : Modules.MODULES) {
+                if (module.isToggled() && module.get() instanceof Renderable renderable) {
                     Screen screen = Client.screen.get();
                     if (screen != null) {
                         if (!(screen.getClass().isAnnotationPresent(RenderModulesInScreen.class))) {
@@ -67,8 +72,8 @@ public class ClientEvents {
 
             if (Client.screen.get().getClass().isAnnotationPresent(RenderModulesInScreen.class)) {
                 ScreenEvents.afterRender(s).register(((screen, guiGraphics, mouseX, mouseY, tickDelta) -> {
-                    for (Module module : RegisteredObjects.MODULES.values()) {
-                        if (module.isToggled() && module.getInstance() instanceof Renderable renderable){
+                    for (Module module : Modules.MODULES) {
+                        if (module.isToggled() && module.get() instanceof Renderable renderable){
                             renderable.render(guiGraphics, mouseX, mouseY, tickDelta);
                         }
                     }
@@ -88,6 +93,18 @@ public class ClientEvents {
             }
             for (DisplayedAlert alert : new ArrayList<>(AlertManager.alertsToDisplay)) {
                 alert.tick();
+            }
+        });
+
+
+
+        ClientLifecycleEvents.CLIENT_STOPPING.register(client -> Client.playing = false);
+
+
+
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
+            for (ClientCommand command : ClientCommands.COMMANDS) {
+                command.register(dispatcher);
             }
         });
     }

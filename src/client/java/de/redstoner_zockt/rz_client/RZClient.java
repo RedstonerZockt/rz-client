@@ -1,15 +1,10 @@
 package de.redstoner_zockt.rz_client;
 
-import de.redstoner_zockt.rz_client.feture.alert.Alerts;
-import de.redstoner_zockt.rz_client.command.RZClientCommands;
 import de.redstoner_zockt.rz_client.config.ConfigManager;
-import de.redstoner_zockt.rz_client.feture.cosmetic.Cosmetics;
 import de.redstoner_zockt.rz_client.event.ClientEvents;
-import de.redstoner_zockt.rz_client.feture.game.Games;
-import de.redstoner_zockt.rz_client.module.Modules;
+import de.redstoner_zockt.rz_client.network.SocketHolder;
+import de.redstoner_zockt.rz_client.network.SocketManager;
 import de.redstoner_zockt.rz_client.plugin.PluginManager;
-import de.redstoner_zockt.rz_client.registry.ModRegisterBus;
-import de.redstoner_zockt.rz_client.registry.RegisterBus;
 import de.redstoner_zockt.rz_client.sound.ClientSounds;
 import de.redstoner_zockt.rz_client.sound.SoundPlayer;
 import net.fabricmc.api.ClientModInitializer;
@@ -31,15 +26,23 @@ public class RZClient implements ClientModInitializer {
 
 	public static final SoundPlayer SOUND_PLAYER = new SoundPlayer();
 
+	public static SocketHolder SERVER_CONNECTION;
+
 	@Override
 	public void onInitializeClient() {
-		RegisterBus registerBus = new ModRegisterBus(MOD_ID);
-		init(registerBus);
-		registerBus.register();
+		prepareDirs();
+		initGLFW();
+
+		ClientEvents.register();
+		ClientSounds.register();
+
 		PluginManager.load();
 		development();
+
 		LOGGER.info("loading config");
 		ConfigManager.load();
+
+		connectToServers();
     }
 
 	private void development() {
@@ -74,21 +77,6 @@ public class RZClient implements ClientModInitializer {
 		PluginManager.loadFromCustomFolder(libsFolder);
 	}
 
-	private void init(RegisterBus bus) {
-		prepareDirs();
-		initGLFW();
-
-		Modules.register(bus);
-		Alerts.register(bus);
-		Games.register(bus);
-
-		RZClientCommands.register(bus);
-		Cosmetics.register(bus);
-
-		ClientEvents.register();
-		ClientSounds.register();
-	}
-
 	private void initGLFW() {
 		LOGGER.info("initializing GLFW");
 		GLFW.glfwInit();
@@ -109,5 +97,12 @@ public class RZClient implements ClientModInitializer {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+	}
+
+	private void connectToServers() {
+		SERVER_CONNECTION = SocketManager.tryConnectToServers();
+		if (SERVER_CONNECTION.get() == null) {
+			Client.offlineMode = true;
+		}
 	}
 }

@@ -42,4 +42,7 @@ public class Client {
     }
 
     public static boolean devMode = false;
+
+    public static boolean offlineMode = false;
+    public static volatile boolean playing = true;
 }

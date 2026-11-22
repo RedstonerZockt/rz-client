@@ -68,12 +68,11 @@ public class LevelMixin {
 
     @Unique
     Weather getWeather() {
-        return ((ModeSetting<Weather>) Modules.getModule("weather_changer_module").getSetting("weather")).getValue();
+        return Modules.WEATHER_CHANGER_MODULE.get().weather.getValue();
     }
 
     @Unique
     boolean weatherChangerEnabled() {
-        Module module = Modules.getModule("weather_changer_module");
-        return module != null && module.isToggled();
+        return Modules.WEATHER_CHANGER_MODULE.isToggled();
     }
 }

@@ -7,13 +7,11 @@ import de.redstoner_zockt.rz_client.module.ModuleCategory;
 import de.redstoner_zockt.rz_client.module.impl.templates.HUDModule;
 import de.redstoner_zockt.rz_client.config.setting.impl.ModeSetting;
 import de.redstoner_zockt.rz_client.config.setting.impl.StringSetting;
-import de.redstoner_zockt.rz_client.module.impl.templates.Color;
 import net.minecraft.client.gui.GuiGraphics;
 
 import java.util.List;
 
 @Module(
-        id = "fps_module",
         category = ModuleCategory.HUD,
         toggled = true
 )

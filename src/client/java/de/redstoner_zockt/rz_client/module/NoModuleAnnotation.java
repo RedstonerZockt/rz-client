@@ -1,4 +1,4 @@
-package de.redstoner_zockt.rz_client.exception.module;
+package de.redstoner_zockt.rz_client.module;
 
 public class NoModuleAnnotation extends RuntimeException {
     public NoModuleAnnotation(String moduleName) {

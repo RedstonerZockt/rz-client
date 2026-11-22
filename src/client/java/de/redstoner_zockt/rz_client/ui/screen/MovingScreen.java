@@ -1,9 +1,9 @@
 package de.redstoner_zockt.rz_client.ui.screen;
 
 import de.redstoner_zockt.rz_client.module.Module;
-import de.redstoner_zockt.rz_client.registry.RegisteredObjects;
+import de.redstoner_zockt.rz_client.module.Modules;
 import de.redstoner_zockt.rz_client.util.RenderModulesInScreen;
-import de.redstoner_zockt.rz_client.module.impl.templates.Positionable;
+import de.redstoner_zockt.rz_client.module.util.Positionable;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -22,12 +22,12 @@ public abstract class MovingScreen extends Screen {
     protected void init() {
         super.init();
         modules.clear();
-        modules.addAll(RegisteredObjects.MODULES.values().stream().filter(Module::isToggled)
-                .filter(module -> module.getInstance() instanceof Renderable && module.getInstance() instanceof Positionable).toList());
+        modules.addAll(Modules.MODULES.stream().filter(Module::isToggled)
+                .filter(module -> module.get() instanceof Renderable && module.get() instanceof Positionable).toList());
     }
 
-    private List<de.redstoner_zockt.rz_client.module.Module> modules = new ArrayList<>();
-    private de.redstoner_zockt.rz_client.module.Module currentMovingModule;
+    private List<Module> modules = new ArrayList<>();
+    private Module currentMovingModule;
     private double dragOffsetX;
     private double dragOffsetY;
 
@@ -36,8 +36,8 @@ public abstract class MovingScreen extends Screen {
         if (currentMovingModule == null) {
             super.render(guiGraphics, mouseX, mouseY, f);
         }
-        for (de.redstoner_zockt.rz_client.module.Module module : RegisteredObjects.MODULES.values().stream().filter(de.redstoner_zockt.rz_client.module.Module::isToggled).toList()) {
-            if (module.getInstance() instanceof Renderable && module.getInstance() instanceof Positionable positionable) {
+        for (Module module : Modules.MODULES.stream().filter(de.redstoner_zockt.rz_client.module.Module::isToggled).toList()) {
+            if (module.get() instanceof Renderable && module.get() instanceof Positionable positionable) {
                 renderOutline(guiGraphics, positionable);
                 if (mouseIsOver(mouseX, mouseY, positionable)) {
                     renderBg(guiGraphics, positionable);
@@ -82,10 +82,8 @@ public abstract class MovingScreen extends Screen {
         int mouseX = (int) event.x();
         int mouseY = (int) event.y();
 
-        for (int i = modules.size() - 1; i >= 0; i--) {
-
-            Module module = modules.get(i);
-            Object instance = module.getInstance();
+        for (Module module : modules) {
+            Object instance = module.get();
             if (instance instanceof Positionable positionable && mouseIsOver(mouseX, mouseY, positionable)) {
                 currentMovingModule = module;
 
@@ -105,7 +103,7 @@ public abstract class MovingScreen extends Screen {
             return super.mouseDragged(event, dragX, dragY);
         }
 
-        Object instance = currentMovingModule.getInstance();
+        Object instance = currentMovingModule.get();
 
         if (instance instanceof Positionable positionable) {
             int newX = (int) Math.round(event.x() - dragOffsetX);

@@ -1,9 +1,11 @@
 package de.redstoner_zockt.rz_client.config;
 
+import net.minecraft.resources.Identifier;
+
 import java.util.List;
 
 public class ModuleConfig {
-    public String id;
+    public Identifier id;
     public boolean toggled;
     public int x;
     public int y;

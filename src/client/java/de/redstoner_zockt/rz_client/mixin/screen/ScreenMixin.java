@@ -1,9 +1,10 @@
 package de.redstoner_zockt.rz_client.mixin.screen;
 
 import de.redstoner_zockt.rz_client.Client;
+import de.redstoner_zockt.rz_client.RZClient;
 import de.redstoner_zockt.rz_client.util.NotRenderBranding;
-import de.redstoner_zockt.rz_client.module.impl.templates.Color;
-import de.redstoner_zockt.rz_client.util.minecraft.component.Component;
+import de.redstoner_zockt.rz_client.module.impl.Color;
+import de.redstoner_zockt.rz_client.util.minecraft.component.ComponentUtil;
 import de.redstoner_zockt.rz_client.util.minecraft.component.Type;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -41,7 +42,7 @@ public abstract class ScreenMixin extends AbstractContainerEventHandler implemen
     public void renderBranding(GuiGraphics guiGraphics, int i, int j, float f, CallbackInfo ci) {
         if (!this.getClass().isAnnotationPresent(NotRenderBranding.class)) {
             Font font = Client.font.get();
-            String text = Component.of(Type.TEXT, "title").getString();
+            String text = ComponentUtil.of(RZClient.MOD_ID, Type.TEXT, "title").getString();
             int x = this.width - (font.width(text) + 10);
             int y = this.height - (font.lineHeight + 10);
             guiGraphics.drawString(font, text, x, y, Color.RED.getHex());
