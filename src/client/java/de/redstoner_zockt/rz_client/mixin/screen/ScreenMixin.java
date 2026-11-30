@@ -37,15 +37,4 @@ public abstract class ScreenMixin extends AbstractContainerEventHandler implemen
     public void renderBg(GuiGraphics guiGraphics, float tickDelta, CallbackInfo ci) {
         guiGraphics.fillGradient(0, 0, this.width, this.height, 0xff7d3e00, 0xff400000);
     }
-
-    @Inject(method = "render", at = @At("TAIL"))
-    public void renderBranding(GuiGraphics guiGraphics, int i, int j, float f, CallbackInfo ci) {
-        if (!this.getClass().isAnnotationPresent(NotRenderBranding.class)) {
-            Font font = Client.font.get();
-            String text = ComponentUtil.of(RZClient.MOD_ID, Type.TEXT, "title").getString();
-            int x = this.width - (font.width(text) + 10);
-            int y = this.height - (font.lineHeight + 10);
-            guiGraphics.drawString(font, text, x, y, Color.RED.getHex());
-        }
-    }
 }

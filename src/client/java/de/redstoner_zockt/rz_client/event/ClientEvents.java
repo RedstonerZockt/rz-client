@@ -13,14 +13,18 @@ import de.redstoner_zockt.rz_client.feture.cosmetic.Cosmetics;
 import de.redstoner_zockt.rz_client.feture.cosmetic.render.CosmeticLayer;
 import de.redstoner_zockt.rz_client.module.Module;
 import de.redstoner_zockt.rz_client.module.Modules;
+import de.redstoner_zockt.rz_client.module.impl.Color;
 import de.redstoner_zockt.rz_client.ui.screen.ClientScreen;
 import de.redstoner_zockt.rz_client.util.RenderModulesInScreen;
+import de.redstoner_zockt.rz_client.util.minecraft.component.ComponentUtil;
+import de.redstoner_zockt.rz_client.util.minecraft.component.Type;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
@@ -78,6 +82,16 @@ public class ClientEvents {
                         }
                     }
                 }));
+            }
+
+            if (!(s instanceof de.redstoner_zockt.rz_client.ui.screen.Screen)) {
+                ScreenEvents.afterRender(s).register((screen, guiGraphics, mouseX, mouseY, tickDelta) -> {
+                    Font font = Client.font.get();
+                    String text = ComponentUtil.of(RZClient.MOD_ID, Type.TEXT, "title").getString();
+                    int x = screen.width - (font.width(text) + 10);
+                    int y = screen.height - (font.lineHeight + 10);
+                    guiGraphics.drawString(font, text, x, y, Color.RED.getHex());
+                });
             }
         });
 
