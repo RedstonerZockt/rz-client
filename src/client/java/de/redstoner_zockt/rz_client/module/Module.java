@@ -2,7 +2,7 @@ package de.redstoner_zockt.rz_client.module;
 
 import de.redstoner_zockt.rz_client.event.custom.RZClientModuleEvents;
 import de.redstoner_zockt.rz_client.config.setting.Setting;
-import de.redstoner_zockt.rz_client.util.Flag;
+import de.redstoner_zockt.rz_client.module.category.ModuleCategory;
 import de.redstoner_zockt.rz_client.util.minecraft.component.ComponentUtil;
 import de.redstoner_zockt.rz_client.util.minecraft.component.SupType;
 import de.redstoner_zockt.rz_client.util.minecraft.component.Type;
@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Module<T> {
-    public Module(T instance, Identifier id) {
+    public Module(T instance, Identifier id, ModuleCategory category) {
         this.id = id;
         de.redstoner_zockt.rz_client.module.impl.Module annotation = instance.getClass().getAnnotation(de.redstoner_zockt.rz_client.module.impl.Module.class);
         if (annotation == null) {
@@ -33,14 +33,7 @@ public class Module<T> {
                 throw new RuntimeException(e);
             }
         }
-    }
-
-    public Module(List<Setting<?>> settings, boolean toggled, de.redstoner_zockt.rz_client.module.impl.Module module, Identifier id) {
-        this.toggled = toggled;
-        this.settings = settings;
-        this.id = id;
-        this.instance = null;
-        this.annotation = module;
+        category.addModule(this);
     }
 
     private de.redstoner_zockt.rz_client.module.impl.Module annotation;
@@ -48,6 +41,8 @@ public class Module<T> {
     private List<Setting<?>> settings = new ArrayList<>();
     private final T instance;
     private final Identifier id;
+
+    private ModuleCategory category;
 
     public boolean isToggled() {
         return toggled;
@@ -91,11 +86,7 @@ public class Module<T> {
     }
 
     public ModuleCategory getCategory() {
-        return annotation.category();
-    }
-
-    public Flag getFlag() {
-        return annotation.flag();
+        return category;
     }
 
     public de.redstoner_zockt.rz_client.module.impl.Module getModuleAnnotation() {

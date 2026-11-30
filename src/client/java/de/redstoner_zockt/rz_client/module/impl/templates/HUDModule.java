@@ -4,7 +4,7 @@ import de.redstoner_zockt.rz_client.module.util.Positionable;
 import de.redstoner_zockt.rz_client.module.util.Sizeable;
 import net.minecraft.client.gui.components.Renderable;
 
-public abstract class HUDModule implements Renderable, Positionable, Sizeable {
+public abstract class HUDModule implements Renderable, Positionable, Sizeable  {
     protected int x;
     protected int y;
     protected int width;

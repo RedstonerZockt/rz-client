@@ -3,16 +3,13 @@ package de.redstoner_zockt.rz_client.module.impl;
 import de.redstoner_zockt.rz_client.Client;
 import de.redstoner_zockt.rz_client.place_holder.Formatter;
 import de.redstoner_zockt.rz_client.place_holder.Placeholder;
-import de.redstoner_zockt.rz_client.module.ModuleCategory;
 import de.redstoner_zockt.rz_client.module.impl.templates.HUDModule;
 import de.redstoner_zockt.rz_client.config.setting.impl.BooleanSetting;
 import de.redstoner_zockt.rz_client.config.setting.impl.ModeSetting;
 import de.redstoner_zockt.rz_client.config.setting.impl.StringSetting;
 import net.minecraft.client.gui.GuiGraphics;
 
-@Module(
-        category = ModuleCategory.HUD
-)
+@Module
 public class PingModule extends HUDModule {
     public BooleanSetting dynamicColor = new BooleanSetting("dynamic_color", true);
     public ModeSetting<Color> color = new ModeSetting<>("color", Color.WHITE);

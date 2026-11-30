@@ -1,13 +1,11 @@
 package de.redstoner_zockt.rz_client.module.impl;
 
 import de.redstoner_zockt.rz_client.feture.alert.Alerts;
-import de.redstoner_zockt.rz_client.module.ModuleCategory;
 import de.redstoner_zockt.rz_client.config.setting.impl.BooleanSetting;
 import de.redstoner_zockt.rz_client.config.setting.impl.ButtonSetting;
 import de.redstoner_zockt.rz_client.config.setting.impl.IntegerSetting;
 
 @Module(
-        category = ModuleCategory.HUD,
         toggled = true
 )
 public class AlertsModule {
