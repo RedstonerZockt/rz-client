@@ -23,9 +23,7 @@ public class ClientModeButton<T extends Enum<T>> extends ClientButton {
 
     @Override
     public void onClick(MouseButtonEvent mouseButtonEvent, boolean bl) {
-        System.out.println("clicked, before: " + modeSetting.getValueName());
         modeSetting.nextMode();
-        System.out.println("after: " + modeSetting.getValueName());
         setMessage(Component.literal(modeSetting.getValueName()));
         onNextMode.accept(modeSetting.getValue());
         super.onClick(mouseButtonEvent, bl);
