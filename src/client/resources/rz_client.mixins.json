@@ -4,9 +4,7 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "screen.CreativeModeInventoryScreenMixin",
-    "screen.PauseScreenMixin",
-    "screen.ScreenMixin",
-    "screen.TitleScreenMixin"
+    "screen.PauseScreenMixin"
   ],
   "mixins": [
     "world.LevelMixin"
