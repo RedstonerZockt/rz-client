@@ -32,9 +32,4 @@ public abstract class ScreenMixin extends AbstractContainerEventHandler implemen
     public void init(CallbackInfo ci) {
         Client.lastGetedScreenSize = new Dimension(width, height);
     }
-
-    @Inject(method = "renderPanorama", at = @At("TAIL"))
-    public void renderBg(GuiGraphics guiGraphics, float tickDelta, CallbackInfo ci) {
-        guiGraphics.fillGradient(0, 0, this.width, this.height, 0xff7d3e00, 0xff400000);
-    }
 }
