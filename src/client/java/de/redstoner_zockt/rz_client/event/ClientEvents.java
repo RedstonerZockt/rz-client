@@ -30,6 +30,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import org.lwjgl.glfw.GLFW;
 
+import java.awt.*;
 import java.util.ArrayList;
 
 public class ClientEvents {
@@ -93,6 +94,8 @@ public class ClientEvents {
                     guiGraphics.drawString(font, text, x, y, Color.RED.getHex());
                 });
             }
+
+            Client.lastGetedScreenSize = new Dimension(s.width, s.height);
         });
 
 
