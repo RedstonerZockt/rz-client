@@ -3,17 +3,17 @@ package de.redstoner_zockt.rz_client.ui.screen;
 import de.redstoner_zockt.rz_client.Client;
 import de.redstoner_zockt.rz_client.RZClient;
 import de.redstoner_zockt.rz_client.module.Module;
-import de.redstoner_zockt.rz_client.module.ModuleCategory;
 import de.redstoner_zockt.rz_client.module.Modules;
-import de.redstoner_zockt.rz_client.util.IgnoreMoveButton;
-import de.redstoner_zockt.rz_client.util.RenderModulesInScreen;
-import de.redstoner_zockt.rz_client.util.minecraft.component.ComponentUtil;
-import de.redstoner_zockt.rz_client.util.minecraft.component.SupType;
-import de.redstoner_zockt.rz_client.util.minecraft.component.Type;
+import de.redstoner_zockt.rz_client.module.category.ModuleCategories;
+import de.redstoner_zockt.rz_client.module.category.ModuleCategory;
 import de.redstoner_zockt.rz_client.ui.widget.ClientButton;
 import de.redstoner_zockt.rz_client.ui.widget.ClientModuleButton;
 import de.redstoner_zockt.rz_client.ui.widget.ClientTextField;
 import de.redstoner_zockt.rz_client.ui.widget.SelectableClientButton;
+import de.redstoner_zockt.rz_client.util.IgnoreMoveButton;
+import de.redstoner_zockt.rz_client.util.RenderModulesInScreen;
+import de.redstoner_zockt.rz_client.util.minecraft.component.ComponentUtil;
+import de.redstoner_zockt.rz_client.util.minecraft.component.Type;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
@@ -28,7 +28,7 @@ public class ModulesScreen extends de.redstoner_zockt.rz_client.ui.screen.Screen
 
     private ClientModuleButton[] buttons;
 
-    private static ModuleCategory category = ModuleCategory.ALL;
+    private static ModuleCategory category = ModuleCategories.ALL;
 
     public ModulesScreen(Screen screen) {
         super(ComponentUtil.of(RZClient.MOD_ID, Type.SCREEN, "modules"), screen);
@@ -38,7 +38,7 @@ public class ModulesScreen extends de.redstoner_zockt.rz_client.ui.screen.Screen
     protected void init() {
         super.init();
 
-        int categoriesCount = ModuleCategory.values().length;
+        int categoriesCount = ModuleCategories.CATEGORIES.size();
 
         int categoriesY = 40;
         int categoryWidth = 70;
@@ -46,10 +46,10 @@ public class ModulesScreen extends de.redstoner_zockt.rz_client.ui.screen.Screen
         int categoryXDistance = categoryWidth + 12;
         int categoriesXStart = this.width / 2 - ((categoriesCount * categoryWidth) / 2 + ((categoriesCount - 1) * 6));
 
-        for(ModuleCategory c : ModuleCategory.values()) {
-            int i = Arrays.stream(ModuleCategory.values()).toList().indexOf(c);
+        for(ModuleCategory c : ModuleCategories.CATEGORIES) {
+            int i = ModuleCategories.CATEGORIES.indexOf(c);
 
-            SelectableClientButton button = new SelectableClientButton(categoriesXStart + (i * categoryXDistance), categoriesY, categoryWidth,categoryHeight, ComponentUtil.of(RZClient.MOD_ID, Type.MODULE_CATEGORY, c.getName()), b-> {
+            SelectableClientButton button = new SelectableClientButton(categoriesXStart + (i * categoryXDistance), categoriesY, categoryWidth,categoryHeight, ComponentUtil.of(RZClient.MOD_ID, Type.MODULE_CATEGORY, c.getId()), b-> {
                 category = c;
                 Client.get().setScreen(new ModulesScreen(screen));
             }, c == category);
