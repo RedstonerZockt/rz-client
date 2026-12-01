@@ -3,7 +3,6 @@
   "package": "de.redstoner_zockt.rz_client.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "screen.CreativeModeInventoryScreenMixin",
     "screen.PauseScreenMixin"
   ],
   "mixins": [
