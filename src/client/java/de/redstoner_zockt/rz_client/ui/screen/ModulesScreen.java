@@ -10,7 +10,6 @@ import de.redstoner_zockt.rz_client.ui.widget.ClientButton;
 import de.redstoner_zockt.rz_client.ui.widget.ClientModuleButton;
 import de.redstoner_zockt.rz_client.ui.widget.ClientTextField;
 import de.redstoner_zockt.rz_client.ui.widget.SelectableClientButton;
-import de.redstoner_zockt.rz_client.util.IgnoreMoveButton;
 import de.redstoner_zockt.rz_client.util.RenderModulesInScreen;
 import de.redstoner_zockt.rz_client.util.minecraft.component.ComponentUtil;
 import de.redstoner_zockt.rz_client.util.minecraft.component.Type;
@@ -18,9 +17,6 @@ import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 
-import java.util.Arrays;
-
-@IgnoreMoveButton
 @RenderModulesInScreen
 public class ModulesScreen extends de.redstoner_zockt.rz_client.ui.screen.Screen {
 
