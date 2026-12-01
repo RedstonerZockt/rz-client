@@ -14,7 +14,7 @@ public class SelectableClientButton extends ClientButton{
     }
 
     @Override
-    void renderOutline(GuiGraphics guiGraphics) {
+    public void renderOutline(GuiGraphics guiGraphics) {
         int x = getX();
         int y = getY();
         int width = getWidth();
