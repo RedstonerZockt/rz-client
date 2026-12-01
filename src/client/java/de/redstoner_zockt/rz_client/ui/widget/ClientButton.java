@@ -45,7 +45,7 @@ public class ClientButton extends AbstractWidget {
         super.onClick(mouseButtonEvent, bl);
     }
 
-    private void renderOutline(GuiGraphics guiGraphics) {
+    protected void renderOutline(GuiGraphics guiGraphics) {
         int x = getX();
         int y = getY();
         int width = getWidth();
@@ -69,7 +69,7 @@ public class ClientButton extends AbstractWidget {
         guiGraphics.fill(x + width - outlineWith, y, x + width, y + height, color);
     }
 
-    private void renderBg(GuiGraphics guiGraphics) {
+    protected void renderBg(GuiGraphics guiGraphics) {
         int x1 = getX();
         int y1 = getY();
         int x2 = getX() + getWidth();
@@ -78,7 +78,7 @@ public class ClientButton extends AbstractWidget {
         guiGraphics.fill(x1, y1, x2, y2, 0xff000000);
     }
 
-    private void renderText(GuiGraphics guiGraphics) {
+    protected void renderText(GuiGraphics guiGraphics) {
         String text = message.getString();
         int x = getX() + (getWidth() / 2) - (Client.font.get().width(text) / 2);
         int yOffset = (getHeight() - Client.font.get().lineHeight) / 2;
