@@ -71,9 +71,19 @@ public class RZClient implements ClientModInitializer {
 		LOGGER.info("Launched with development mode.");
 		File libsFolder = Client.gameDir.get().toPath().getParent().resolve("build").resolve("libs").toFile();
 		File projectFolder = Client.gameDir.get().toPath().getParent().toFile();
-		ProcessBuilder processBuilder = new ProcessBuilder();
-		processBuilder.directory(projectFolder).command("./gradle build");
-		if (!libsFolder.exists()) return;
+		try {
+			ProcessBuilder processBuilder = new ProcessBuilder().directory(projectFolder).command("cmd", "/c", "gradlew.bat", "build");
+			Process process = processBuilder.start();
+			LOGGER.info("Starting gradle build.");
+			int exitcode = process.waitFor();
+			if (exitcode != 0) {
+                LOGGER.warn("plugin build failed with exit code: {}", exitcode);
+			}
+        } catch (IOException | InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+
+        if (!libsFolder.exists()) return;
 		PluginManager.loadFromCustomFolder(libsFolder);
 	}
 
