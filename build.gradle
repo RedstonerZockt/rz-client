@@ -29,6 +29,9 @@ repositories {
 		}
 	}
 	maven {
+		url = "https://maven.fabricmc.net/"
+	}
+	maven {
 		url = "https://jitpack.io"
 	}
 }
@@ -59,6 +62,13 @@ dependencies {
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
 	//dependencies:
+
+	//fabric mapping
+
+	compileOnly "net.fabricmc:tiny-remapper:0.10.4"
+	runtimeOnly "net.fabricmc:tiny-remapper:0.10.4"
+	compileOnly "net.fabricmc:mapping-io:0.7.1"
+	compileOnly "net.fabricmc:mapping-io:0.7.1"
 
 	//reflections
 	implementation "org.reflections:reflections:0.10.2"
