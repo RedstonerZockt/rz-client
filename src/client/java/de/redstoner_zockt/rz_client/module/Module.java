@@ -12,8 +12,12 @@ import net.minecraft.resources.Identifier;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 
 public class Module<T> {
+    public static final Predicate<Module> ON = Module::isToggled;
+    public static final Predicate<Module> OFF = Module::isNotToggled;
+
     public Module(T instance, Identifier id, ModuleCategory category) {
         this.id = id;
         de.redstoner_zockt.rz_client.module.impl.Module annotation = instance.getClass().getAnnotation(de.redstoner_zockt.rz_client.module.impl.Module.class);
