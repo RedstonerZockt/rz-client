@@ -6,6 +6,7 @@
     "screen.PauseScreenMixin"
   ],
   "mixins": [
+    "resorces.PackRepositoryMixin",
     "world.LevelMixin"
   ],
   "injectors": {

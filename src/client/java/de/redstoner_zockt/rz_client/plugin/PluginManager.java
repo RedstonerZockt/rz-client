@@ -5,15 +5,19 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import de.redstoner_zockt.rz_client.Client;
 import de.redstoner_zockt.rz_client.RZClient;
+import de.redstoner_zockt.rz_client.plugin.resources.ResourceLoader;
 import de.redstoner_zockt.rz_client.util.minecraft.component.ComponentUtil;
+import net.fabricmc.loader.api.FabricLoader;
 
 import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 
@@ -26,8 +30,9 @@ public class PluginManager {
             }
         }
         for (File jar : pluginJars) {
-            loadPlugin(jar);
+            loadPlugin(jar.getAbsoluteFile());
         }
+        ResourceLoader.INSTANCE.reloadResourcePacks();
     }
 
     public static void load() {
@@ -39,41 +44,31 @@ public class PluginManager {
         if (!jarFile.getName().endsWith(".jar")) {
             return;
         }
-        try {
-            JarFile jar = new JarFile(jarFile);
-            JarEntry entry = jar.getJarEntry("plugin.json");
-            if (entry == null) {
-                return;
-            }
-            try (var in = jar.getInputStream(entry)) {
-                String content = new String(in.readAllBytes(), StandardCharsets.UTF_8);
-                JsonObject json = JsonParser.parseString(content).getAsJsonObject();
-                initFromJsonAndJar(json, jarFile);
-            }
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+        Optional<PluginJson> pluginJson = PluginJson.fromJar(jarFile);
+        if (pluginJson.isPresent()) {
+            initFromJsonAndJar(pluginJson.get(), jarFile);
+        }else {
+            RZClient.LOGGER.warn("Plugin file " + jarFile.getName() + " has no plugin.json");
         }
     }
 
-    private static void initFromJsonAndJar(JsonObject json, File jar) {
-        Gson gson = new Gson();
-        PluginJson pluginJson = gson.fromJson(json, PluginJson.class);
-        if (pluginJson == null) {
-            return;
-        }
-
+    private static void initFromJsonAndJar(PluginJson pluginJson, File jar) {
         String mainClassPath = pluginJson.entry();
 
         try {
+            Path cacheDir = FabricLoader.getInstance().getGameDir().resolve("rzc/plugins/remapped");
+            File jarNew = PluginRemapper.remapIfNeeded(jar, cacheDir);
+
             URLClassLoader loader = new URLClassLoader(
-                    new URL[]{ jar.toURI().toURL() },
-                    PluginManager.class.getClassLoader()); // <- Knot loader
+                    new URL[]{ jarNew.toURI().toURL() },
+                    PluginManager.class.getClassLoader());
 
             Class<?> raw = loader.loadClass(mainClassPath);
             if (!Plugin.class.isAssignableFrom(raw)) {
                 throw new IllegalStateException(mainClassPath + " does not implement Plugin");
             }
             Class<? extends Plugin> clazz = raw.asSubclass(Plugin.class);
+            ResourceLoader.INSTANCE.loadResourcePack(jar.toPath());
             init(clazz, pluginJson);
         } catch (Exception e) {
             throw new RuntimeException(e);
