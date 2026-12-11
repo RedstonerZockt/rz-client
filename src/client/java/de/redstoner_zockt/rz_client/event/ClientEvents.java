@@ -5,6 +5,7 @@ import com.mojang.blaze3d.platform.Window;
 import de.redstoner_zockt.rz_client.Client;
 import de.redstoner_zockt.rz_client.RZClient;
 import de.redstoner_zockt.rz_client.command.ClientCommand;
+import de.redstoner_zockt.rz_client.command.ClientCommandRegister;
 import de.redstoner_zockt.rz_client.command.ClientCommands;
 import de.redstoner_zockt.rz_client.feture.alert.AlertManager;
 import de.redstoner_zockt.rz_client.feture.alert.DisplayedAlert;
@@ -120,7 +121,7 @@ public class ClientEvents {
 
 
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
-            for (ClientCommand command : ClientCommands.COMMANDS) {
+            for (ClientCommandRegister command : ClientCommands.COMMANDS) {
                 command.register(dispatcher);
             }
         });

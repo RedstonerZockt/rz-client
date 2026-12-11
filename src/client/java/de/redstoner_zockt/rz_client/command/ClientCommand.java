@@ -5,7 +5,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 
-public abstract class ClientCommand {
+public abstract class ClientCommand implements ClientCommandRegister {
     Command<FabricClientCommandSource> execute;
     String name;
 
@@ -15,13 +15,10 @@ public abstract class ClientCommand {
     }
 
     protected void registerHelper(CommandDispatcher<FabricClientCommandSource> dispatcher, String namespace) {
-        dispatcher.register(ClientCommandManager.literal(namespace)
-                .then(ClientCommandManager.literal(name).executes(execute)));
+        ClientCommandRegisterHelper.registerHelper(dispatcher, execute, namespace, name);
     }
 
     protected void registerHelper(CommandDispatcher<FabricClientCommandSource> dispatcher) {
-        dispatcher.register(ClientCommandManager.literal(name).executes(execute));
+        ClientCommandRegisterHelper.registerHelper(dispatcher, execute, name);
     }
-
-    public abstract void register(CommandDispatcher<FabricClientCommandSource> dispatcher);
 }
